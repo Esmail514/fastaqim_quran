@@ -1,0 +1,644 @@
+{
+  "repository": "Esmail514/fastaqim_quran",
+  "date": "2026-10-20",
+  "index": {
+    "number": 1,
+    "url": "https://github.com/Esmail514/fastaqim_quran/issues/1"
+  },
+  "features": [
+    {
+      "id": "F01",
+      "title": "توحيد واجهة بيانات القرآن مع حفظ الرواية والطبعة ونظام العد",
+      "priority": "P1",
+      "area": "core",
+      "dependencies": [
+        "F06"
+      ],
+      "optional_dependencies": [],
+      "number": 3,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/3"
+    },
+    {
+      "id": "F02",
+      "title": "فهرس تنقل موحد للسور والأجزاء والأحزاب والأرباع والسجدات",
+      "priority": "P2",
+      "area": "core",
+      "dependencies": [
+        "F01"
+      ],
+      "optional_dependencies": [],
+      "number": 4,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/4"
+    },
+    {
+      "id": "F03",
+      "title": "فصل النواة والخطوط والطبعات إلى باكجات أو حزم اختيارية",
+      "priority": "P1",
+      "area": "core",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "number": 5,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/5"
+    },
+    {
+      "id": "F04",
+      "title": "مدير تنزيل حزم موارد موثقة مع الاستئناف والتحقق والمساحة",
+      "priority": "P1",
+      "area": "core",
+      "dependencies": [
+        "F03",
+        "F06"
+      ],
+      "optional_dependencies": [],
+      "number": 6,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/6"
+    },
+    {
+      "id": "F05",
+      "title": "حزمة ورش كاملة اختيارية لعرض جميع الصفحات دون إنترنت",
+      "priority": "P1",
+      "area": "core",
+      "dependencies": [
+        "F04"
+      ],
+      "optional_dependencies": [],
+      "number": 7,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/7"
+    },
+    {
+      "id": "F06",
+      "title": "توسيع تحقق المصادر والحقوق والمراجعة البشرية لكل مورد جديد",
+      "priority": "P1",
+      "area": "core",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "number": 2,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/2"
+    },
+    {
+      "id": "F07",
+      "title": "سياسة ذاكرة وتحميل مسبق وإلغاء للصور والهندسة",
+      "priority": "P2",
+      "area": "core",
+      "dependencies": [
+        "F43"
+      ],
+      "optional_dependencies": [],
+      "number": 9,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/9"
+    },
+    {
+      "id": "F08",
+      "title": "عقد توسعة لإضافة روايات وطبعات مستقلة مستقبلًا",
+      "priority": "P3",
+      "area": "core",
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "optional_dependencies": [],
+      "number": 10,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/10"
+    },
+    {
+      "id": "F09",
+      "title": "متحكم قراءة موحد للانتقال بالآية والنطاق والروابط والاستعادة",
+      "priority": "P1",
+      "area": "reader",
+      "dependencies": [
+        "F01"
+      ],
+      "optional_dependencies": [],
+      "number": 11,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/11"
+    },
+    {
+      "id": "F10",
+      "title": "عرض صفحتين وتكبير وتحريك متوافق مع التابلت والوضع الأفقي",
+      "priority": "P2",
+      "area": "reader",
+      "dependencies": [
+        "F09"
+      ],
+      "optional_dependencies": [],
+      "number": 12,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/12"
+    },
+    {
+      "id": "F11",
+      "title": "قارئ سور رأسي افتراضي مع آية وتفسير وترجمة قابلة للبناء",
+      "priority": "P2",
+      "area": "reader",
+      "dependencies": [
+        "F01",
+        "F09"
+      ],
+      "optional_dependencies": [],
+      "number": 13,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/13"
+    },
+    {
+      "id": "F12",
+      "title": "نسخ ومشاركة الآية والنطاق بنص Unicode وتصدير بطاقة اختيارية",
+      "priority": "P2",
+      "area": "reader",
+      "dependencies": [
+        "F13"
+      ],
+      "optional_dependencies": [],
+      "number": 15,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/15"
+    },
+    {
+      "id": "F13",
+      "title": "تحديد نطاق آيات وطبقات تظليل مستقلة قابلة للتركيب",
+      "priority": "P2",
+      "area": "reader",
+      "dependencies": [
+        "F09"
+      ],
+      "optional_dependencies": [],
+      "number": 14,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/14"
+    },
+    {
+      "id": "F14",
+      "title": "بيانات كلمات موثقة ونقر وتظليل على مستوى الكلمة",
+      "priority": "P2",
+      "area": "reader",
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "optional_dependencies": [],
+      "number": 16,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/16"
+    },
+    {
+      "id": "F15",
+      "title": "طبقة تعليم تجويد موثقة مع مفتاح ألوان وشرح الأحكام",
+      "priority": "P3",
+      "area": "reader",
+      "dependencies": [
+        "F06",
+        "F03"
+      ],
+      "optional_dependencies": [],
+      "number": 17,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/17"
+    },
+    {
+      "id": "F16",
+      "title": "قراءة كل آية بقارئ الشاشة مع أفعال ولوحة مفاتيح",
+      "priority": "P1",
+      "area": "reader",
+      "dependencies": [
+        "F01"
+      ],
+      "optional_dependencies": [],
+      "number": 18,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/18"
+    },
+    {
+      "id": "F17",
+      "title": "تعريب وتوطين رسائل الباكج وأرقام الواجهة وحالاتها",
+      "priority": "P2",
+      "area": "reader",
+      "dependencies": [
+        "F16",
+        "F46"
+      ],
+      "optional_dependencies": [],
+      "number": 20,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/20"
+    },
+    {
+      "id": "F18",
+      "title": "بحث typed في حفص وورش مع إجمالي وترقيم صفحات النتائج",
+      "priority": "P1",
+      "area": "study",
+      "dependencies": [
+        "F01"
+      ],
+      "optional_dependencies": [],
+      "number": 21,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/21"
+    },
+    {
+      "id": "F19",
+      "title": "بحث متقدم بالعبارة والفلاتر والترجمات مع فهرسة قابلة للإلغاء",
+      "priority": "P2",
+      "area": "study",
+      "dependencies": [
+        "F18"
+      ],
+      "optional_dependencies": [
+        "F20"
+      ],
+      "number": 23,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/23"
+    },
+    {
+      "id": "F20",
+      "title": "عقد تراجم متعددة المصادر مع الحواشي والعرض المتوازي",
+      "priority": "P2",
+      "area": "study",
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "optional_dependencies": [],
+      "number": 22,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/22"
+    },
+    {
+      "id": "F21",
+      "title": "عقد تفسير متعدد المصادر يدعم نطاق الآيات والمقارنة",
+      "priority": "P2",
+      "area": "study",
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "optional_dependencies": [
+        "F04"
+      ],
+      "number": 24,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/24"
+    },
+    {
+      "id": "F22",
+      "title": "محول اختياري لـ Quran Foundation عبر backend ومزامنة محتوى منضبطة",
+      "priority": "P3",
+      "area": "study",
+      "dependencies": [
+        "F20",
+        "F21",
+        "F48"
+      ],
+      "optional_dependencies": [],
+      "number": 26,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/26"
+    },
+    {
+      "id": "F23",
+      "title": "بطاقة دراسة كلمة للمعنى والنقل الصوتي والنطق",
+      "priority": "P2",
+      "area": "study",
+      "dependencies": [
+        "F14",
+        "F20"
+      ],
+      "optional_dependencies": [],
+      "number": 27,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/27"
+    },
+    {
+      "id": "F24",
+      "title": "إضافة دراسة الجذور والصيغ والصرف والإعراب والبحث بها",
+      "priority": "P3",
+      "area": "study",
+      "dependencies": [
+        "F14",
+        "F19"
+      ],
+      "optional_dependencies": [],
+      "number": 28,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/28"
+    },
+    {
+      "id": "F25",
+      "title": "فهرس موضوعي تعليمي بمواضع ومصادر معتمدة",
+      "priority": "P3",
+      "area": "study",
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "optional_dependencies": [],
+      "number": 29,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/29"
+    },
+    {
+      "id": "F26",
+      "title": "مشغل تلاوة اختياري بواجهة محايدة ومحول just_audio",
+      "priority": "P1",
+      "area": "audio",
+      "dependencies": [
+        "F01",
+        "F03"
+      ],
+      "optional_dependencies": [],
+      "number": 30,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/30"
+    },
+    {
+      "id": "F27",
+      "title": "تشغيل التلاوة بالخلفية والتحكم من النظام والسماعات",
+      "priority": "P2",
+      "area": "audio",
+      "dependencies": [
+        "F26"
+      ],
+      "optional_dependencies": [],
+      "number": 31,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/31"
+    },
+    {
+      "id": "F28",
+      "title": "مكتبة تلاوات دون اتصال مع تنزيل السور والمقاطع واستئنافها",
+      "priority": "P2",
+      "area": "audio",
+      "dependencies": [
+        "F04",
+        "F26"
+      ],
+      "optional_dependencies": [],
+      "number": 32,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/32"
+    },
+    {
+      "id": "F29",
+      "title": "توقيت آيات موثق ومزامنة التلاوة مع الصفحة مع مزود MP3Quran",
+      "priority": "P2",
+      "area": "audio",
+      "dependencies": [
+        "F26",
+        "F06",
+        "F09"
+      ],
+      "optional_dependencies": [],
+      "number": 33,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/33"
+    },
+    {
+      "id": "F30",
+      "title": "صوت الكلمات وتزامن تظليلها بتوقيت موثق",
+      "priority": "P3",
+      "area": "audio",
+      "dependencies": [
+        "F14",
+        "F26",
+        "F29"
+      ],
+      "optional_dependencies": [],
+      "number": 34,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/34"
+    },
+    {
+      "id": "F31",
+      "title": "محرك تكرار للحفظ بآية ونطاق ووقفات للترديد",
+      "priority": "P2",
+      "area": "audio",
+      "dependencies": [
+        "F26"
+      ],
+      "optional_dependencies": [
+        "F29"
+      ],
+      "number": 35,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/35"
+    },
+    {
+      "id": "F32",
+      "title": "توسيع كتالوج القراء بسياسة cache وجودة وتوفر واضحة",
+      "priority": "P2",
+      "area": "audio",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "number": 36,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/36"
+    },
+    {
+      "id": "F33",
+      "title": "سياسات مقاطعة الصوت والسرعة ومؤقت النوم واستئناف التشغيل",
+      "priority": "P2",
+      "area": "audio",
+      "dependencies": [
+        "F26"
+      ],
+      "optional_dependencies": [],
+      "number": 37,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/37"
+    },
+    {
+      "id": "F34",
+      "title": "علامات مرجعية ومجموعات وملاحظات خاصة بالآيات والنطاقات",
+      "priority": "P2",
+      "area": "hifz",
+      "dependencies": [
+        "F01",
+        "F41"
+      ],
+      "optional_dependencies": [],
+      "number": 39,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/39"
+    },
+    {
+      "id": "F35",
+      "title": "استعادة آخر موضع وسجل القراءة بصورة دقيقة قابلة للتخزين",
+      "priority": "P2",
+      "area": "hifz",
+      "dependencies": [
+        "F09",
+        "F41"
+      ],
+      "optional_dependencies": [],
+      "number": 40,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/40"
+    },
+    {
+      "id": "F36",
+      "title": "متحكم جلسة حفظ فوق إخفاء الآيات الحالي مع كشف تدريجي",
+      "priority": "P2",
+      "area": "hifz",
+      "dependencies": [
+        "F13",
+        "F41"
+      ],
+      "optional_dependencies": [],
+      "number": 41,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/41"
+    },
+    {
+      "id": "F37",
+      "title": "مجدول مراجعة متباعدة وسجل أخطاء وتقييم ذاتي للحفظ",
+      "priority": "P2",
+      "area": "hifz",
+      "dependencies": [
+        "F36",
+        "F41"
+      ],
+      "optional_dependencies": [],
+      "number": 42,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/42"
+    },
+    {
+      "id": "F38",
+      "title": "خطط ختمة وورد يومي وأهداف وإحصاءات إنجاز صريحة",
+      "priority": "P2",
+      "area": "hifz",
+      "dependencies": [
+        "F02",
+        "F35",
+        "F41"
+      ],
+      "optional_dependencies": [],
+      "number": 43,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/43"
+    },
+    {
+      "id": "F39",
+      "title": "تسجيل تسميع محلي ومقارنته بالتلاوة دون تقييم آلي",
+      "priority": "P3",
+      "area": "hifz",
+      "dependencies": [
+        "F26",
+        "F41",
+        "F48"
+      ],
+      "optional_dependencies": [],
+      "number": 44,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/44"
+    },
+    {
+      "id": "F40",
+      "title": "بحث محول تسميع آلي اختياري بمعايير دقة وخصوصية واضحة",
+      "priority": "P3",
+      "area": "hifz",
+      "dependencies": [
+        "F36",
+        "F39",
+        "F48"
+      ],
+      "optional_dependencies": [],
+      "number": 45,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/45"
+    },
+    {
+      "id": "F41",
+      "title": "عقود تخزين محلي ونسخ احتياطي واستيراد ومزامنة اختيارية",
+      "priority": "P2",
+      "area": "hifz",
+      "dependencies": [
+        "F01",
+        "F48"
+      ],
+      "optional_dependencies": [],
+      "number": 38,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/38"
+    },
+    {
+      "id": "F42",
+      "title": "خرائط مقاطع موثقة بين الروايات مع عرض مقارن آمن",
+      "priority": "P3",
+      "area": "core",
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "optional_dependencies": [],
+      "number": 46,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/46"
+    },
+    {
+      "id": "F43",
+      "title": "حزمة قياس أداء لحجم التوزيع وفتح الصفحات والسلاسة والذاكرة",
+      "priority": "P1",
+      "area": "quality",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "number": 8,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/8"
+    },
+    {
+      "id": "F44",
+      "title": "CI متعدد المنصات وبوابات جودة النص والنشر والتحقق من الأرشيف",
+      "priority": "P1",
+      "area": "quality",
+      "dependencies": [
+        "F06"
+      ],
+      "optional_dependencies": [],
+      "number": 47,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/47"
+    },
+    {
+      "id": "F45",
+      "title": "تطبيق مرجعي ووصفات تكامل منفصلة للقراءة والدراسة والحفظ",
+      "priority": "P2",
+      "area": "quality",
+      "dependencies": [
+        "F09",
+        "F46"
+      ],
+      "optional_dependencies": [],
+      "number": 48,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/48"
+    },
+    {
+      "id": "F46",
+      "title": "تثبيت عقد API والأخطاء وcapabilities ودليل التوافق",
+      "priority": "P2",
+      "area": "quality",
+      "dependencies": [
+        "F01"
+      ],
+      "optional_dependencies": [],
+      "number": 19,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/19"
+    },
+    {
+      "id": "F47",
+      "title": "تشخيص اختياري وتقرير مشكلة بمعلومات المصدر والصفحة دون بيانات خاصة",
+      "priority": "P2",
+      "area": "quality",
+      "dependencies": [
+        "F46",
+        "F48"
+      ],
+      "optional_dependencies": [],
+      "number": 49,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/49"
+    },
+    {
+      "id": "F48",
+      "title": "وضع محلي واضح وسياسة شبكة وصلاحيات اختيارية لكل ميزة",
+      "priority": "P2",
+      "area": "quality",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "number": 25,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/25"
+    },
+    {
+      "id": "F49",
+      "title": "دراسة المتشابهات اللفظية ومقارنة مواضعها للحفظ",
+      "priority": "P3",
+      "area": "study",
+      "dependencies": [
+        "F06",
+        "F13"
+      ],
+      "optional_dependencies": [
+        "F37"
+      ],
+      "number": 50,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/50"
+    },
+    {
+      "id": "F50",
+      "title": "محول QuranEnc للترجمات والحواشي وحزم موارد اختيارية",
+      "priority": "P2",
+      "area": "study",
+      "dependencies": [
+        "F20"
+      ],
+      "optional_dependencies": [
+        "F04"
+      ],
+      "number": 51,
+      "url": "https://github.com/Esmail514/fastaqim_quran/issues/51"
+    }
+  ]
+}

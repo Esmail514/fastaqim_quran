@@ -19,6 +19,7 @@ export 'page_data.dart';
 export 'juzs.dart';
 export 'suwar.dart';
 export 'hafs_text.dart';
+export 'qcf_word_glyphs.dart';
 export 'page_font_size.dart';
 
 /// The bundled canonical Hafs Quran corpus.

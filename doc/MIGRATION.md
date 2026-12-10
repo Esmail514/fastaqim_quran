@@ -62,3 +62,20 @@ import 'package:fastaqim_quran/fastaqim_quran.dart';
 لا يتطلب النقل تغيير النص القرآني أو أرقام الآيات أو معرّف تطبيق Android
 أو إعدادات المستخدم أو قواعد بيانات المحفوظات. تبقى حقوق المؤلف الأصلي
 وتراخيص المكونات وروابط المصادر محفوظة.
+
+
+## Upgrading from 0.1.x to 0.2.0
+
+Keep the package name and import unchanged:
+
+```yaml
+dependencies:
+  fastaqim_quran: ^0.2.0
+```
+
+Existing constructors and callbacks remain available. New spread, word and
+width-fitting features are optional; see [API](API.md#reading-layout-and-word-tracking-020).
+The default `QcfThemeData.verseHeight` is now **1.85**. To preserve the former
+spacing, pass `QcfThemeData(verseHeight: 2.2)` (or the corresponding `copyWith`).
+Always test host layout/gestures when using a canonical-width viewport or
+`isSpreadMode`; an external PageController remains the host's responsibility.

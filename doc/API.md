@@ -62,6 +62,39 @@ disposes an externally supplied controller.
 When embedding `QcfPage` in another pager, update `currentPage` for correct
 keep-alive window behavior.
 
+Since `0.2.0`, `PageviewQuran` also accepts
+`isPageVerseHidden(page, surah, verse)` and `onPageAyahTap(page, surah, verse)`.
+They take precedence over `isVerseHidden` and `onTap`, respectively. Supply
+`pageListenable(page)` to rebuild only the affected page when its visibility
+changes; the host owns and disposes these listenables. Page-scoped visibility
+can keep fragments of a continued ayah independent between printed pages.
+
+## Reading layout and word tracking (0.2.0)
+
+- `PageviewQuran.isSpreadMode` shows two facing pages. `onPageChanged` reports
+  the first printed page of the spread, not the zero-based spread index. With
+  an external controller, the host owns conversion between page/spread indices.
+- `fitPageWidth` on `PageviewQuran` / `QcfPage` keeps fixed Warsh artwork at full
+  available width in a short viewport and provides vertical scrolling. It is
+  opt-in; the host still chooses its outer width and the Hafs reference layout.
+- `fitVerticalMargin`, `fitMaxExtraLineFraction`, `fitMaxExtraLinePixels` bound
+  optional Hafs height fitting. The original defaults remain 0, 0.12 and 6.
+- `QcfPage.currentPageListenable` updates keep-alive eligibility without rebuilding
+  retained paragraphs. The caller owns the notifier.
+- Hafs `QcfPage` supports `wordBackgroundColor`, `wordTextColor`, `isWordHidden`
+  and `activeWord: (surah, verse, word)`. Word positions are 1-based; printed
+  signs/continuations remain attached without rewriting canonical text.
+- `onActiveWordBoundsChanged` reports global logical bounds of the painted Hafs
+  word; Warsh reports the active ayah region. Clear/hide overlays on null bounds.
+- `QuranReadingZoom` supplies a caller-owned animation from 1.0 to 1.6 and scroll
+  controller to descendant Hafs pages. It preserves source strings while words
+  move into enlarged lines. The host implements its preferred gestures/chrome.
+- `isQcfWordGlyph(page, codeUnit)` identifies starts of spoken words in bundled
+  QCF glyphs; it is not a general Arabic tokenizer.
+- `WarshVerse.lineStart` / `lineEnd` expose optional original line boundaries.
+  `WarshMushaf.clearBundledPageCache()` evicts bundled geometry and
+  `clearMushafArtworkCache()` evicts compiled SVGs; neither deletes source assets.
+
 ## Theme
 
 Construct `QcfThemeData()`, `QcfThemeData.dark()` or `QcfThemeData.sepia()`;

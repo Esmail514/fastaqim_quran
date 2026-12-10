@@ -1,0 +1,21 @@
+{
+  "verified": true,
+  "findings": 19,
+  "distinctOpenExecutionIssues": 18,
+  "newIssues": 5,
+  "reusedIssues": 13,
+  "index": "https://github.com/Esmail514/fastaqim_quran/issues/67",
+  "indexComment": "https://github.com/Esmail514/fastaqim_quran/issues/67#issuecomment-6298796299",
+  "additionalComments": [
+    "https://github.com/Esmail514/fastaqim_quran/issues/61#issuecomment-6298800731",
+    "https://github.com/Esmail514/fastaqim_quran/issues/64#issuecomment-6298808275"
+  ],
+  "priorities": {
+    "P2": 11,
+    "P3": 8
+  },
+  "originalConcurrentBodiesPreserved": true,
+  "allExecutionIssuesOpen": true,
+  "allLinksAndSourceMarkersVerified": true,
+  "commentsVerified": true
+}

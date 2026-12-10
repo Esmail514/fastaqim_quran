@@ -295,7 +295,7 @@ void main() {
                 body: WarshPage(
                   pageNumber: 1,
                   mushaf: mushaf,
-                  isVerseHidden: hidden ? (s, v) => true : null,
+                  isVerseHidden: (s, v) => hidden,
                 ),
               ),
             ),
@@ -304,6 +304,9 @@ void main() {
         }
 
         await mount();
+        const retry = 'تعذر تحميل أرقام الآيات، إعادة المحاولة';
+        expect(requests, 1);
+        expect(find.text(retry), findsNothing);
         final artwork = find.descendant(
           of: find.byType(WarshPage),
           matching: find.byType(GestureDetector),
@@ -313,8 +316,15 @@ void main() {
         await mount();
         expect(requests, 2);
         expect(tester.takeException(), isNull);
-        const retry = 'تعذر تحميل أرقام الآيات، إعادة المحاولة';
         expect(find.text(retry), findsOneWidget);
+        hidden = false;
+        await mount();
+        expect(find.text(retry), findsNothing);
+        expect(requests, 2);
+        hidden = true;
+        await mount();
+        expect(find.text(retry), findsOneWidget);
+        expect(requests, 2);
         available = true;
         await tester.tap(find.text(retry));
         await tester.pumpAndSettle();

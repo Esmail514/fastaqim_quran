@@ -11,6 +11,9 @@ import 'warsh_mushaf.dart';
 typedef WarshPagePictureBuilder =
     Widget Function(BuildContext context, WarshPageData page);
 
+/// Evicts compiled artwork while keeping any displayed picture alive.
+void clearMushafArtworkCache() => svg.cache.clear();
+
 /// A fixed printed page with its original per-ayah polygons as hit targets.
 /// The artwork and hit targets scale together, including negative viewBox
 /// origins on the opening pages. Text never reflows on a narrower screen.
@@ -30,6 +33,8 @@ class WarshPage extends StatefulWidget {
   final void Function(QuranAyahReference, LongPressStartDetails)?
   onAyahLongPressStart;
   final Color? Function(int, int)? verseBackgroundColor;
+  final QuranAyahReference? activeAyah;
+  final ValueChanged<Rect?>? onActiveAyahBoundsChanged;
 
   /// Mask the original ayah polygons while keeping their hit targets and the
   /// artwork's original ayah markers, without drawing region outlines.
@@ -48,6 +53,8 @@ class WarshPage extends StatefulWidget {
     this.onAyahLongPressCancel,
     this.onAyahLongPressStart,
     this.verseBackgroundColor,
+    this.activeAyah,
+    this.onActiveAyahBoundsChanged,
     this.isVerseHidden,
   });
 
@@ -62,6 +69,7 @@ class _WarshPageState extends State<WarshPage> {
   PictureInfo? _markerPictureInfo;
   int _loadGeneration = 0;
   QuranAyahReference? _pressed;
+  Rect? _lastReportedBounds;
 
   bool get _hasLongPress =>
       widget.onAyahLongPress != null ||
@@ -112,7 +120,6 @@ class _WarshPageState extends State<WarshPage> {
         return null;
       }
     }();
-    if (widget.isVerseHidden != null && !customPicture) _loadMarkers();
   }
 
   void _loadMarkers() {
@@ -173,11 +180,6 @@ class _WarshPageState extends State<WarshPage> {
         oldWidget.mushaf != widget.mushaf ||
         oldWidget.pictureBuilder != widget.pictureBuilder) {
       _load();
-    } else if (widget.isVerseHidden != null &&
-        widget.pictureBuilder == null &&
-        _markers == null) {
-      // Starting tasmi loads only the marker layer; keep the displayed page.
-      _loadMarkers();
     }
   }
 
@@ -228,6 +230,22 @@ class _WarshPageState extends State<WarshPage> {
       }
       final loaded = snapshot.requireData!;
       final page = loaded.page;
+      final hiddenAyahs = <QuranAyahReference>{
+        for (final region in page.regions)
+          if (widget.isVerseHidden?.call(
+                region.reference.surahNumber,
+                region.reference.verseNumber,
+              ) ??
+              false)
+            region.reference,
+      };
+      final needsMarkers =
+          hiddenAyahs.isNotEmpty && widget.pictureBuilder == null;
+      if (needsMarkers && _markers == null) {
+        // Defer marker artwork until an ayah is actually hidden. Keep a loaded
+        // layer available across reading/tasmi transitions on this page.
+        _loadMarkers();
+      }
       return Semantics(
         label: 'صفحة ورش ${page.pageNumber} جاهزة للقراءة',
         // A full-page accessibility tap has no ayah coordinate. Expose its
@@ -256,6 +274,40 @@ class _WarshPageState extends State<WarshPage> {
                       page.viewBox.size,
                       Size(width, height),
                     ).destination;
+                if (widget.onActiveAyahBoundsChanged != null) {
+                  Rect? regionBounds;
+                  for (final region in page.regions) {
+                    if (region.reference != widget.activeAyah) continue;
+                    final bounds = region.path.getBounds();
+                    regionBounds =
+                        regionBounds?.expandToInclude(bounds) ?? bounds;
+                  }
+                  final activeBounds = regionBounds;
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (!mounted) return;
+                    final box = context.findRenderObject();
+                    Rect? global;
+                    if (box is RenderBox && activeBounds != null) {
+                      final sx = fitted.width / page.viewBox.width;
+                      final sy = fitted.height / page.viewBox.height;
+                      final rect = Rect.fromLTWH(
+                        (width - fitted.width) / 2 +
+                            (activeBounds.left - page.viewBox.left) * sx,
+                        (height - fitted.height) / 2 +
+                            (activeBounds.top - page.viewBox.top) * sy,
+                        activeBounds.width * sx,
+                        activeBounds.height * sy,
+                      );
+                      global = Rect.fromPoints(
+                        box.localToGlobal(rect.topLeft),
+                        box.localToGlobal(rect.bottomRight),
+                      );
+                    }
+                    if (_lastReportedBounds == global) return;
+                    _lastReportedBounds = global;
+                    widget.onActiveAyahBoundsChanged?.call(global);
+                  });
+                }
                 QuranAyahReference? hit(Offset local) => page.ayahAt(
                   Offset(
                     page.viewBox.left +
@@ -327,21 +379,17 @@ class _WarshPageState extends State<WarshPage> {
                             ),
                           ),
                           _picture(context, loaded),
-                          if (widget.isVerseHidden != null)
+                          if (hiddenAyahs.isNotEmpty)
                             IgnorePointer(
                               child: CustomPaint(
-                                painter: _AyahMaskPainter(page, {
-                                  for (final region in page.regions)
-                                    if (widget.isVerseHidden!(
-                                      region.reference.surahNumber,
-                                      region.reference.verseNumber,
-                                    ))
-                                      region.reference,
-                                }, widget.theme.pageBackgroundColor),
+                                painter: _AyahMaskPainter(
+                                  page,
+                                  hiddenAyahs,
+                                  widget.theme.pageBackgroundColor,
+                                ),
                               ),
                             ),
-                          if (widget.isVerseHidden != null &&
-                              widget.pictureBuilder == null)
+                          if (needsMarkers)
                             FutureBuilder<PictureInfo?>(
                               future: _markers,
                               builder: (context, snapshot) {
@@ -359,7 +407,10 @@ class _WarshPageState extends State<WarshPage> {
                                               widget.theme.verseTextColor,
                                               BlendMode.srcIn,
                                             ),
-                                        clip: _hiddenRegions(page).shift(
+                                        clip: _hiddenRegions(
+                                          page,
+                                          hiddenAyahs,
+                                        ).shift(
                                           Offset(
                                             -page.viewBox.left,
                                             -page.viewBox.top,
@@ -404,13 +455,10 @@ class _WarshPageState extends State<WarshPage> {
     },
   );
 
-  Path _hiddenRegions(WarshPageData page) {
+  Path _hiddenRegions(WarshPageData page, Set<QuranAyahReference> hiddenAyahs) {
     final clip = Path();
     for (final region in page.regions) {
-      if (widget.isVerseHidden!(
-        region.reference.surahNumber,
-        region.reference.verseNumber,
-      )) {
+      if (hiddenAyahs.contains(region.reference)) {
         clip.addPath(region.path, Offset.zero);
       }
     }

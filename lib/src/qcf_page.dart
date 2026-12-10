@@ -1,15 +1,19 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+
 import 'qcf_theme_data.dart';
+import 'qcf_word_bounds.dart';
 import 'data/fastaqim_quran.dart';
 import 'header_widget.dart';
 import 'riwayah.dart';
 import 'warsh/warsh_mushaf.dart';
 import 'warsh/warsh_page.dart';
+import 'quran_reading_zoom.dart';
 
 /// A widget that renders a single page of the Quran.
 ///
@@ -44,6 +48,20 @@ class QcfPage extends StatefulWidget {
   /// their line breaks. Short pages and overflowing content retain their layout.
   final bool fitPageHeight;
 
+  /// Keep fixed artwork at full width in short viewports, scrolling vertically.
+  /// Hafs already scrolls its printed text when the available height is short.
+  final bool fitPageWidth;
+
+  /// Top + bottom margin to leave clear when [fitPageHeight] expands line
+  /// spacing (e.g., floating chrome header/footer zones).
+  final double fitVerticalMargin;
+
+  /// Upper bound on line-height expansion ratio used by [fitPageHeight].
+  final double fitMaxExtraLineFraction;
+
+  /// Upper bound on added logical pixels per line used by [fitPageHeight].
+  final double fitMaxExtraLinePixels;
+
   /// Callback when a verse is long-pressed.
   final void Function(int surahNumber, int verseNumber)? onLongPress;
 
@@ -72,9 +90,25 @@ class QcfPage extends StatefulWidget {
   /// Hide only the ayah text, retaining its layout, marker and gestures.
   final bool Function(int surahNumber, int verseNumber)? isVerseHidden;
 
+  /// Decorations on the original Hafs word glyphs (1-based word position).
+  /// These callbacks preserve the printed text and its line breaks.
+  final Color? Function(int surah, int verse, int word)? wordBackgroundColor;
+  final Color? Function(int surah, int verse, int word)? wordTextColor;
+  final bool Function(int surah, int verse, int word)? isWordHidden;
+  final (int surah, int verse, int word)? activeWord;
+
+  /// Global logical bounds of the complete active word, for overlays that never reflow
+  /// the original printed text. Warsh reports the active ayah region instead.
+  final ValueChanged<Rect?>? onActiveWordBoundsChanged;
+
   /// The current page the user is viewing (1-based). Used for windowed caching.
   /// Pages outside `currentPage ± windowSize` are released from memory.
   final int currentPage;
+
+  /// Optional live page position for windowed caching. Changes update only
+  /// keep-alive eligibility, preserving the rendered Quran paragraph.
+  /// Takes precedence over [currentPage]; the caller owns this listenable.
+  final ValueListenable<int>? currentPageListenable;
 
   /// Number of pages to keep alive on each side of the current page.
   /// Default matches [PageviewQuran.windowSize] default of 5.
@@ -89,12 +123,17 @@ class QcfPage extends StatefulWidget {
     this.warshLoadingBuilder,
     this.onAyahTap,
     this.currentPage = 1,
+    this.currentPageListenable,
     this.windowSize = 5,
     this.theme = const QcfThemeData(),
     this.fontSize,
     this.sp = 1.0,
     this.h = 1.0,
     this.fitPageHeight = false,
+    this.fitPageWidth = false,
+    this.fitVerticalMargin = 0.0,
+    this.fitMaxExtraLineFraction = 0.12,
+    this.fitMaxExtraLinePixels = 6.0,
     this.onLongPress,
     this.onLongPressUp,
     this.onLongPressCancel,
@@ -102,6 +141,11 @@ class QcfPage extends StatefulWidget {
     this.onTap,
     this.verseBackgroundColor,
     this.isVerseHidden,
+    this.wordBackgroundColor,
+    this.wordTextColor,
+    this.isWordHidden,
+    this.activeWord,
+    this.onActiveWordBoundsChanged,
   });
 
   @override
@@ -111,6 +155,100 @@ class QcfPage extends StatefulWidget {
 class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
   final _recognizers = <(int, int), GestureRecognizer>{};
   final _textKey = GlobalKey();
+  final _scrollController = ScrollController();
+  (int, int)? _activeWordOffsets;
+  (int, int, int)? _lastScrolledWord;
+  Rect? _lastReportedBounds;
+
+  Object? _wordGeometry;
+  InlineSpan? _boundsText;
+  Rect? _wordLocalBounds;
+  int _boundsRequest = 0;
+
+  Future<void> _reportActiveWordBounds() async {
+    if (!mounted) return;
+    final paragraph = _textKey.currentContext?.findRenderObject();
+    final offsets = _activeWordOffsets;
+    if (paragraph is! RenderParagraph || offsets == null) {
+      _wordGeometry = null;
+      _wordLocalBounds = null;
+      _boundsRequest++;
+    } else {
+      final geometry = (
+        widget.pageNumber,
+        widget.activeWord,
+        paragraph.size,
+        paragraph.textScaler,
+        paragraph.textHeightBehavior,
+      );
+      if (_wordGeometry != geometry ||
+          _boundsText == null ||
+          paragraph.text.compareTo(_boundsText!) == RenderComparison.layout) {
+        _wordGeometry = geometry;
+        _boundsText = paragraph.text;
+        _wordLocalBounds = null;
+        final request = ++_boundsRequest;
+        final rect = await measureQcfWordBounds(
+          paragraph,
+          TextRange(start: offsets.$1, end: offsets.$2),
+        );
+        if (!mounted || request != _boundsRequest) return;
+        _wordLocalBounds = rect;
+        _showActiveWord();
+      } else if (_wordLocalBounds == null) {
+        // Keep the previous anchor while a newer word is being measured.
+        // Clearing it here would remount the overlay and cancel its motion.
+        return;
+      }
+    }
+    final local = _wordLocalBounds;
+    final bounds =
+        paragraph is RenderParagraph && local != null
+            ? Rect.fromPoints(
+              paragraph.localToGlobal(local.topLeft),
+              paragraph.localToGlobal(local.bottomRight),
+            )
+            : null;
+    if (bounds == _lastReportedBounds) return;
+    _lastReportedBounds = bounds;
+    widget.onActiveWordBoundsChanged?.call(bounds);
+  }
+
+  void _showActiveWord() {
+    if (!mounted ||
+        !_scrollController.hasClients ||
+        widget.activeWord == _lastScrolledWord) {
+      return;
+    }
+    final paragraph = _textKey.currentContext?.findRenderObject();
+    if (paragraph is! RenderParagraph) return;
+    final rect = _wordLocalBounds;
+    if (rect == null) return;
+    _lastScrolledWord = widget.activeWord;
+    final viewport = RenderAbstractViewport.of(paragraph);
+    final inViewport = MatrixUtils.transformRect(
+      paragraph.getTransformTo(viewport),
+      rect,
+    );
+    if (inViewport.top >= 100 &&
+        inViewport.bottom <= viewport.paintBounds.height - 150) {
+      return;
+    }
+    final target = (_scrollController.offset +
+            inViewport.center.dy -
+            viewport.paintBounds.height * 0.45)
+        .clamp(0.0, _scrollController.position.maxScrollExtent);
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _scrollController.jumpTo(target);
+    } else {
+      _scrollController.animateTo(
+        target,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+      );
+    }
+  }
+
   final _tapRanges = <(int, int, int, int)>[];
   Object? _heightFitInputs;
   double? _baselineTextHeight;
@@ -119,11 +257,17 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_reportActiveWordBounds);
     PaintingBinding.instance.systemFonts.addListener(_fontsChanged);
+    widget.currentPageListenable?.addListener(_currentPageChanged);
   }
 
+  void _currentPageChanged() => updateKeepAlive();
+
   void _fontsChanged() {
-    if (!mounted || !widget.fitPageHeight) return;
+    if (!mounted) return;
+    _wordGeometry = null;
+    _boundsRequest++;
     setState(() => _heightFitInputs = null);
   }
 
@@ -132,6 +276,7 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
     double availableHeight,
     double baseLineHeight,
     double scaledFontSize,
+    int textLength,
   ) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _heightFitInputs != inputs) return;
@@ -140,11 +285,7 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
       final textHeight = paragraph.textSize.height;
       _baselineTextHeight ??= textHeight;
       final boxes = paragraph.getBoxesForSelection(
-        TextSelection(
-          baseOffset: 0,
-          extentOffset:
-              paragraph.text.toPlainText(includeSemanticsLabels: false).length,
-        ),
+        TextSelection(baseOffset: 0, extentOffset: textLength),
         boxHeightStyle: ui.BoxHeightStyle.max,
       );
       final lineTops = <double>[];
@@ -155,23 +296,36 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
         }
       }
       if (lineTops.isEmpty || scaledFontSize <= 0) return;
-      final spareHeight = math.max(0.0, availableHeight - _baselineTextHeight!);
-      // Only a small increase: at most 12% or 6 logical pixels per line.
+      final reserved = widget.fitVerticalMargin.clamp(
+        0.0,
+        availableHeight * 0.35,
+      );
+      final targetHeight = math.max(0.0, availableHeight - reserved);
+      final spareHeight = math.max(0.0, targetHeight - _baselineTextHeight!);
       final extraPerLine = math.min(
         spareHeight / lineTops.length,
-        math.min(scaledFontSize * baseLineHeight * 0.12, 6.0),
+        math.min(
+          scaledFontSize * baseLineHeight * widget.fitMaxExtraLineFraction,
+          widget.fitMaxExtraLinePixels,
+        ),
       );
       var fittedHeight =
           _fittedLineHeight ?? baseLineHeight + extraPerLine / scaledFontSize;
       final currentHeight = _fittedLineHeight ?? baseLineHeight;
-      if (textHeight > availableHeight && currentHeight > baseLineHeight) {
+      final fitLimit =
+          reserved > 0
+              ? math.max(
+                math.min(availableHeight, _baselineTextHeight!),
+                targetHeight,
+              )
+              : availableHeight;
+      if (textHeight > fitLimit && currentHeight > baseLineHeight) {
         // Real inline widgets can dominate a line. Back off using the actual
         // paragraph height instead of assuming that every line is plain text.
         fittedHeight = math.max(
           baseLineHeight,
           currentHeight -
-              (textHeight - availableHeight) /
-                  (lineTops.length * scaledFontSize),
+              (textHeight - fitLimit) / (lineTops.length * scaledFontSize),
         );
       }
       if ((fittedHeight - currentHeight).abs() > 0.0001) {
@@ -198,6 +352,21 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
         );
         return;
       }
+    }
+  }
+
+  void _tapWord(int offset) {
+    for (final (start, end, surah, verse) in _tapRanges) {
+      if (offset < start || offset >= end) continue;
+      widget.onTap?.call(surah, verse);
+      widget.onAyahTap?.call(
+        QuranAyahReference(
+          riwayah: QuranRiwayah.hafs,
+          surahNumber: surah,
+          verseNumber: verse,
+        ),
+      );
+      return;
     }
   }
 
@@ -251,18 +420,28 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
 
   @override
   void dispose() {
+    _scrollController.removeListener(_reportActiveWordBounds);
+    _scrollController.dispose();
     PaintingBinding.instance.systemFonts.removeListener(_fontsChanged);
+    widget.currentPageListenable?.removeListener(_currentPageChanged);
     _disposeRecognizers();
     super.dispose();
   }
 
   @override
   bool get wantKeepAlive =>
-      (widget.pageNumber - widget.currentPage).abs() <= widget.windowSize;
+      (widget.pageNumber -
+              (widget.currentPageListenable?.value ?? widget.currentPage))
+          .abs() <=
+      widget.windowSize;
 
   @override
   void didUpdateWidget(QcfPage oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.currentPageListenable != widget.currentPageListenable) {
+      oldWidget.currentPageListenable?.removeListener(_currentPageChanged);
+      widget.currentPageListenable?.addListener(_currentPageChanged);
+    }
     if (oldWidget.pageNumber != widget.pageNumber ||
         oldWidget.riwayah != widget.riwayah ||
         _hasLongPress(oldWidget) != _hasLongPress(widget) ||
@@ -273,6 +452,7 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
     // Notify the keep-alive system whenever currentPage changes so pages
     // that drift outside the window are freed without a full rebuild.
     if (oldWidget.currentPage != widget.currentPage ||
+        oldWidget.currentPageListenable != widget.currentPageListenable ||
         oldWidget.windowSize != widget.windowSize) {
       updateKeepAlive();
     }
@@ -288,11 +468,28 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
     }
 
     if (widget.riwayah == QuranRiwayah.warsh) {
-      return WarshPage(
+      Widget buildPage([double? viewportHeight]) => WarshPage(
         pageNumber: widget.pageNumber,
         mushaf: widget.warshMushaf,
         pictureBuilder: widget.warshPagePictureBuilder,
-        loadingBuilder: widget.warshLoadingBuilder,
+        loadingBuilder:
+            viewportHeight == null
+                ? widget.warshLoadingBuilder
+                : (context) => SizedBox(
+                  height: viewportHeight,
+                  child:
+                      widget.warshLoadingBuilder?.call(context) ??
+                      const Center(child: CircularProgressIndicator()),
+                ),
+        activeAyah:
+            widget.activeWord == null
+                ? null
+                : QuranAyahReference(
+                  riwayah: QuranRiwayah.warsh,
+                  surahNumber: widget.activeWord!.$1,
+                  verseNumber: widget.activeWord!.$2,
+                ),
+        onActiveAyahBoundsChanged: widget.onActiveWordBoundsChanged,
         theme: widget.theme,
         verseBackgroundColor: widget.verseBackgroundColor,
         isVerseHidden: widget.isVerseHidden,
@@ -326,6 +523,22 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
                   ref.verseNumber,
                   details,
                 ),
+      );
+      if (!widget.fitPageWidth) return buildPage();
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          if (!constraints.hasBoundedHeight ||
+              constraints.maxHeight >= constraints.maxWidth) {
+            return buildPage();
+          }
+          // An unbounded height lets Warsh's original viewBox determine its
+          // natural height at the available width, keeping ayah hit targets.
+          return SingleChildScrollView(
+            primary: false,
+            physics: const ClampingScrollPhysics(),
+            child: buildPage(constraints.maxHeight),
+          );
+        },
       );
     }
 
@@ -397,9 +610,9 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
         // glyph selection boxes for short taps when both gestures are enabled.
         final recognizer = _recognizerFor(surah, v);
 
-        final verseBgColor =
-            widget.theme.verseBackgroundColor?.call(surah, v) ??
-            widget.verseBackgroundColor?.call(surah, v);
+        final verseBgColor = (widget.verseBackgroundColor ??
+                widget.theme.verseBackgroundColor)
+            ?.call(surah, v);
         final hidden = widget.isVerseHidden?.call(surah, v) ?? false;
 
         // Verse Number Logic
@@ -433,11 +646,51 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
         }
 
         final verseText = getVerseQCF(surah, v, verseEndSymbol: false);
+        final renderedText =
+            surah == ranges[0]['surah'] && v == ranges[0]['start']
+                ? "${verseText.substring(0, 1)}\u200A${verseText.substring(1)}"
+                : verseText;
+        final decorateWords =
+            widget.wordBackgroundColor != null ||
+            widget.wordTextColor != null ||
+            widget.isWordHidden != null;
+        var wordPosition = 0;
+        final wordSpans = <InlineSpan>[];
+        if (decorateWords) {
+          for (final rune in renderedText.runes) {
+            final glyph = String.fromCharCode(rune);
+            final isGlyph = rune >= 0xfb50 && rune <= 0xfeff;
+            if (isQcfWordGlyph(widget.pageNumber, rune)) wordPosition++;
+            final hideWord =
+                isGlyph &&
+                (widget.isWordHidden?.call(surah, v, wordPosition) ?? false);
+            wordSpans.add(
+              TextSpan(
+                text: glyph,
+                recognizer: recognizer,
+                semanticsLabel: hideWord ? '' : null,
+                style: TextStyle(
+                  color:
+                      hideWord
+                          ? Colors.transparent
+                          : isGlyph
+                          ? widget.wordTextColor?.call(surah, v, wordPosition)
+                          : null,
+                  backgroundColor:
+                      isGlyph
+                          ? widget.wordBackgroundColor?.call(
+                            surah,
+                            v,
+                            wordPosition,
+                          )
+                          : null,
+                ),
+              ),
+            );
+          }
+        }
         final span = TextSpan(
-          text:
-              surah == ranges[0]['surah'] && v == ranges[0]['start']
-                  ? "${verseText.substring(0, 1)}\u200A${verseText.substring(1)}"
-                  : verseText,
+          text: decorateWords ? null : renderedText,
           recognizer: recognizer,
           semanticsLabel: hidden ? '' : null,
           style:
@@ -447,7 +700,7 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
                     backgroundColor: verseBgColor,
                   )
                   : null,
-          children: [verseNumberSpan],
+          children: [...wordSpans, verseNumberSpan],
         );
         verseSpans.add(span);
         spanReferences[span] = (surah, v);
@@ -455,6 +708,7 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
     }
 
     _tapRanges.clear();
+    _activeWordOffsets = null;
     var offset = 0;
     for (final span in verseSpans) {
       final end =
@@ -462,10 +716,41 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
       final reference = spanReferences[span];
       if (reference != null) {
         _tapRanges.add((offset, end, reference.$1, reference.$2));
+        final active = widget.activeWord;
+        if (active != null && (active.$1, active.$2) == reference) {
+          var position = 0;
+          final text = span.toPlainText(includeSemanticsLabels: false);
+          for (var i = 0; i < text.length; i++) {
+            final code = text.codeUnitAt(i);
+            if (!isQcfWordGlyph(widget.pageNumber, code)) continue;
+            if (++position == active.$3) {
+              // One spoken word can contain multiple printed QCF glyphs.
+              // Include its continuations, not just the first glyph's advance.
+              var end = i + 1;
+              for (var next = end; next < text.length; next++) {
+                final code = text.codeUnitAt(next);
+                if (isQcfWordGlyph(widget.pageNumber, code)) break;
+                if (code >= 0xfb50 && code <= 0xfeff) {
+                  end = next + 1;
+                } else if (code != 0x200a) {
+                  break;
+                }
+              }
+              _activeWordOffsets = (offset + i, offset + end);
+              break;
+            }
+          }
+        }
       }
       offset = end;
     }
 
+    if (widget.activeWord != null || widget.onActiveWordBoundsChanged != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _reportActiveWordBounds();
+      });
+    }
     final fontSize =
         widget.fontSize ??
         widget.theme.fontSize ??
@@ -484,6 +769,7 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
                 widget
                     .h // simplified based on user's manual edit evaluation
             : 4 * widget.h; // simplified based on user's manual edit evaluation
+    final reading = QuranReadingZoom.maybeOf(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final fitHeight =
@@ -502,6 +788,9 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
             fontSize,
             scaledFontSize,
             baseLineHeight,
+            widget.fitVerticalMargin,
+            widget.fitMaxExtraLineFraction,
+            widget.fitMaxExtraLinePixels,
             widget.theme.verseNumberHeight,
             widget.theme.showHeader,
             widget.theme.showBasmala,
@@ -523,11 +812,59 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
             constraints.maxHeight,
             baseLineHeight,
             scaledFontSize,
+            offset,
           );
         } else {
           _heightFitInputs = null;
         }
+        final style = TextStyle(
+          fontFamily: pageFont,
+          package: 'fastaqim_quran',
+          fontSize: fontSize,
+          color: widget.theme.verseTextColor,
+          height:
+              fitHeight ? _fittedLineHeight ?? baseLineHeight : baseLineHeight,
+          letterSpacing: widget.theme.letterSpacing,
+          wordSpacing: widget.theme.wordSpacing,
+        );
+        final text = TextSpan(style: style, children: verseSpans);
+        Widget paragraph = Text.rich(
+          TextSpan(children: verseSpans),
+          key: _textKey,
+          style: style,
+          locale: const Locale('ar'),
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.rtl,
+        );
+        if (reading != null) {
+          paragraph = QuranReflowText(
+            animation:
+                reading.includes(widget.pageNumber)
+                    ? reading.animation
+                    : const AlwaysStoppedAnimation(1.0),
+            text: text,
+            paragraphKey: _textKey,
+            normalChild: paragraph,
+            isVerseOffset:
+                (offset) => _tapRanges.any(
+                  (range) => offset >= range.$1 && offset < range.$2,
+                ),
+            onWordTap: _tapWord,
+            textScaler: MediaQuery.textScalerOf(context),
+            focusGlobal: reading.focusGlobal,
+            scrollController:
+                widget.pageNumber == reading.pageNumber
+                    ? reading.scrollController
+                    : null,
+          );
+        }
         return SingleChildScrollView(
+          controller:
+              reading != null && widget.pageNumber == reading.pageNumber
+                  ? reading.scrollController
+                  : widget.activeWord == null
+                  ? null
+                  : _scrollController,
           physics: const ClampingScrollPhysics(),
           child: ConstrainedBox(
             constraints: BoxConstraints(
@@ -544,25 +881,7 @@ class _QcfPageState extends State<QcfPage> with AutomaticKeepAliveClientMixin {
                               (widget.onTap != null || widget.onAyahTap != null)
                           ? (details) => _tapAt(details.localPosition)
                           : null,
-                  child: Text.rich(
-                    key: _textKey,
-                    TextSpan(children: verseSpans),
-                    locale: const Locale("ar"),
-                    textAlign: TextAlign.center,
-                    textDirection: TextDirection.rtl,
-                    style: TextStyle(
-                      fontFamily: pageFont,
-                      package: 'fastaqim_quran',
-                      fontSize: fontSize,
-                      color: widget.theme.verseTextColor,
-                      height:
-                          fitHeight
-                              ? _fittedLineHeight ?? baseLineHeight
-                              : baseLineHeight,
-                      letterSpacing: widget.theme.letterSpacing,
-                      wordSpacing: widget.theme.wordSpacing,
-                    ),
-                  ),
+                  child: paragraph,
                 ),
               ),
             ),

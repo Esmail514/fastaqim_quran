@@ -14,12 +14,21 @@ class WarshVerse {
   final int juzNumber;
   final List<int> pageNumbers;
 
+  /// Original printed line on the first page, when supplied by the corpus.
+  /// Custom corpora may omit both line boundaries.
+  final int? lineStart;
+
+  /// Original printed line on the last page; may wrap for a continued ayah.
+  final int? lineEnd;
+
   WarshVerse({
     required this.surahNumber,
     required this.verseNumber,
     required this.text,
     required this.juzNumber,
     required Iterable<int> pageNumbers,
+    this.lineStart,
+    this.lineEnd,
   }) : pageNumbers = List.unmodifiable(pageNumbers) {
     if (surahNumber < 1 ||
         surahNumber > 114 ||
@@ -30,6 +39,15 @@ class WarshVerse {
         this.pageNumbers.any((page) => page < 1 || page > 604) ||
         this.pageNumbers.toSet().length != this.pageNumbers.length) {
       throw ArgumentError('Invalid Warsh ayah reference, juz or pages.');
+    }
+    if ((lineStart == null) != (lineEnd == null) ||
+        (lineStart != null &&
+            (lineStart! < 1 ||
+                lineStart! > 15 ||
+                lineEnd! < 1 ||
+                lineEnd! > 15 ||
+                (this.pageNumbers.length == 1 && lineEnd! < lineStart!)))) {
+      throw ArgumentError('Invalid Warsh ayah printed line boundaries.');
     }
   }
 
@@ -64,6 +82,8 @@ class WarshVerse {
       text: value['aya_text'] as String,
       juzNumber: value['jozz'] as int,
       pageNumbers: [for (var p = first; p <= last; p++) p],
+      lineStart: value['line_start'] as int?,
+      lineEnd: value['line_end'] as int?,
     );
   }
 }
@@ -240,6 +260,13 @@ class WarshMushaf {
     });
   }
 
+  /// Evicts decoded geometry of the bundled edition. Each page can be reloaded
+  /// from its asset. Geometry supplied directly by callers remains available.
+  static Future<void> clearBundledPageCache() async {
+    final mushaf = await _defaultLoad;
+    mushaf?._pageCache.clear();
+  }
+
   static Future<WarshMushaf> _load(AssetBundle bundle) async {
     final manifest =
         jsonDecode(await bundle.loadString(_manifestAsset))
@@ -311,12 +338,15 @@ class WarshMushaf {
     if (!_descriptors.containsKey(pageNumber)) {
       throw RangeError.range(pageNumber, 1, pageCount, 'pageNumber');
     }
-    return _pageCache[pageNumber] = _loadPage(pageNumber).catchError((
-      Object error,
-    ) {
-      _pageCache.remove(pageNumber);
+    late final Future<WarshPageData> request;
+    request = _loadPage(pageNumber).catchError((Object error) {
+      // A cleanup may have evicted this request already.
+      if (identical(_pageCache[pageNumber], request)) {
+        _pageCache.remove(pageNumber);
+      }
       throw error;
     });
+    return _pageCache[pageNumber] = request;
   }
 
   Future<WarshPageData> _loadPage(int pageNumber) async {
@@ -325,6 +355,7 @@ class WarshMushaf {
         jsonDecode(
               await _bundle!.loadString(
                 'packages/fastaqim_quran/${descriptor['geometryAsset']}',
+                cache: false,
               ),
             )
             as List<dynamic>;

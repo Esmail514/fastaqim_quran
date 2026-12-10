@@ -15,6 +15,27 @@ const _pageTheme = QcfThemeData(
   verseNumberColor: Color(0xFF2E7D32),
 );
 
+class _TraversalProbeSpan extends TextSpan {
+  const _TraversalProbeSpan(String text, this.onRead)
+    : super(text: text, style: const TextStyle(height: 1.35));
+
+  final VoidCallback onRead;
+
+  @override
+  void computeToPlainText(
+    StringBuffer buffer, {
+    bool includeSemanticsLabels = true,
+    bool includePlaceholders = true,
+  }) {
+    if (!includeSemanticsLabels) onRead();
+    super.computeToPlainText(
+      buffer,
+      includeSemanticsLabels: includeSemanticsLabels,
+      includePlaceholders: includePlaceholders,
+    );
+  }
+}
+
 // The package's widgets use package-qualified asset names even when this test
 // runs from the package itself. Read those same files, rather than substitutes.
 class _PackageAssets extends CachingAssetBundle {
@@ -85,6 +106,11 @@ Future<void> _mount(
   bool Function(int, int)? hidden,
   void Function(int, int)? onTap,
   bool pageview = false,
+  bool wordDecorations = false,
+  bool voiceLayout = false,
+  (int, int, int)? activeWord,
+  ValueChanged<Rect?>? onActiveWordBoundsChanged,
+  bool onlyActiveWord = false,
 }) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = size;
@@ -98,10 +124,31 @@ Future<void> _mount(
           )
           : QcfPage(
             pageNumber: page,
+            activeWord: activeWord,
+            onActiveWordBoundsChanged: onActiveWordBoundsChanged,
             currentPage: page,
+            sp: voiceLayout ? 1.05 : 1.0,
+            h: voiceLayout ? 1.05 : 1.0,
             fitPageHeight: fit,
+            fitVerticalMargin: voiceLayout ? 128 : 0,
+            fitMaxExtraLineFraction: voiceLayout ? 0.22 : 0.12,
+            fitMaxExtraLinePixels: voiceLayout ? 10 : 6,
             theme: theme,
             isVerseHidden: hidden,
+            isWordHidden: wordDecorations ? (_, _, word) => word.isEven : null,
+            wordTextColor:
+                onlyActiveWord
+                    ? (s, v, w) =>
+                        (s, v, w) == activeWord
+                            ? Colors.black
+                            : Colors.transparent
+                    : wordDecorations
+                    ? (_, _, word) => word == 1 ? Colors.green : Colors.red
+                    : null,
+            wordBackgroundColor:
+                wordDecorations
+                    ? (_, _, word) => word == 1 ? const Color(0x44FF0000) : null
+                    : null,
             onTap: onTap,
             onLongPress: onTap == null ? null : (_, _) {},
           );
@@ -257,7 +304,7 @@ Future<void> _preview(GlobalKey key, String name) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
-    for (final page in [1, 2, 77, 79, 80]) {
+    for (var page = 1; page <= 604; page++) {
       final number = page.toString().padLeft(3, '0');
       await _loadFont(
         'QCF_P$number',
@@ -275,6 +322,148 @@ void main() {
   });
 
   testWidgets(
+    'active word bounds cover the printed ink, not a trailing fragment',
+    (tester) async {
+      final key = GlobalKey();
+      Rect? bounds;
+      final words = <(int, int, int)>[(15, 7, 1), (27, 20, 4), (36, 22, 1)];
+      for (final page in [1, 2, 3, 79, 262, 378, 441, 604]) {
+        for (final range in getPageData(page)) {
+          final surah = range['surah'] as int;
+          final verse = range['start'] as int;
+          final count =
+              getVerseQCF(
+                surah,
+                verse,
+                verseEndSymbol: false,
+              ).runes.where((r) => isQcfWordGlyph(page, r)).length;
+          for (final position in {1, (count / 2).ceil(), count}) {
+            words.add((surah, verse, position));
+          }
+        }
+      }
+      for (final word in words) {
+        await tester.pumpWidget(const SizedBox());
+        await _mount(
+          tester,
+          page: getPageNumber(word.$1, word.$2),
+          boundaryKey: key,
+          theme: _pageTheme.copyWith(verseNumberColor: Colors.transparent),
+          activeWord: word,
+          onlyActiveWord: true,
+          onActiveWordBoundsChanged: (rect) => bounds = rect,
+        );
+        await tester.runAsync(() async {
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+        });
+        await tester.pumpAndSettle();
+        final boundary =
+            key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final image = (await tester.runAsync(() => boundary.toImage()))!;
+        final data =
+            (await tester.runAsync(
+              () => image.toByteData(format: ui.ImageByteFormat.rawRgba),
+            ))!;
+        var ink = Rect.zero;
+        for (var y = 0; y < image.height; y++) {
+          for (var x = 0; x < image.width; x++) {
+            final offset = (y * image.width + x) * 4;
+            if (data.getUint8(offset) < 100 &&
+                data.getUint8(offset + 1) < 100 &&
+                data.getUint8(offset + 2) < 100) {
+              final pixel = Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, 1);
+              ink = ink == Rect.zero ? pixel : ink.expandToInclude(pixel);
+            }
+          }
+        }
+        image.dispose();
+        final origin = boundary.localToGlobal(Offset.zero);
+        final globalInk = ink.shift(origin);
+        expect(ink.isEmpty, isFalse);
+        expect(bounds, isNotNull);
+        expect(
+          bounds!.inflate(5).contains(globalInk.topLeft),
+          isTrue,
+          reason: '$word bounds=$bounds ink=$globalInk',
+        );
+        expect(
+          bounds!.inflate(5).contains(globalInk.bottomRight),
+          isTrue,
+          reason: '$word bounds=$bounds ink=$globalInk',
+        );
+      }
+    },
+  );
+
+  testWidgets(
+    'rapid word updates keep the anchor and discard obsolete measurements',
+    (tester) async {
+      final events = <Rect?>[];
+      Future<void> word(int position) => _mount(
+        tester,
+        page: 1,
+        activeWord: (1, 1, position),
+        onActiveWordBoundsChanged: events.add,
+      );
+      await word(1);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pumpAndSettle();
+      final first = events.last!;
+      events.clear();
+      await word(2);
+      await word(2);
+      await word(3);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pumpAndSettle();
+      expect(events, isNot(contains(null)));
+      expect(events, hasLength(1));
+      expect(events.single!.center.dx, lessThan(first.center.dx - 50));
+    },
+  );
+
+  testWidgets(
+    'voice decorations preserve every glyph box on all 604 Hafs pages',
+    (tester) async {
+      for (var page = 1; page <= 604; page++) {
+        await _mount(
+          tester,
+          page: page,
+          fit: true,
+          theme: const QcfThemeData(),
+          voiceLayout: true,
+        );
+        final before = _layout(tester, _portrait);
+        await _mount(
+          tester,
+          page: page,
+          fit: true,
+          theme: const QcfThemeData(),
+          voiceLayout: true,
+          wordDecorations: true,
+        );
+        final after = _layout(tester, _portrait);
+        expect(after.text, before.text, reason: 'Printed text on page $page');
+        expect(
+          after.boxes,
+          before.boxes,
+          reason: 'Glyph positions on page $page',
+        );
+        expect(after.lines, before.lines, reason: 'Line breaks on page $page');
+        expect(
+          after.origin,
+          before.origin,
+          reason: 'Page origin on page $page',
+        );
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
+
+  testWidgets(
     'height fitting remains opt in and is forwarded by PageviewQuran',
     (tester) async {
       expect(const QcfPage(pageNumber: 79).fitPageHeight, isFalse);
@@ -282,6 +471,33 @@ void main() {
       await _mount(tester, fit: true, pageview: true);
       final page = tester.widget<QcfPage>(find.byType(QcfPage).first);
       expect(page.fitPageHeight, isTrue);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'height fitting reuses the glyph offsets already read for ayah taps',
+    (tester) async {
+      var reads = 0;
+      var markersBuilt = 0;
+      InlineSpan marker(int surah, int verse, String text) {
+        markersBuilt++;
+        return _TraversalProbeSpan(text, () => reads++);
+      }
+
+      final theme = _pageTheme.copyWith(verseNumberBuilder: marker);
+      await _mount(tester, fit: true, theme: theme);
+      reads = 0;
+      markersBuilt = 0;
+      // A visual update still needs fresh spans for paint and tap handling,
+      // but height fitting must not flatten the entire paragraph a second time.
+      await _mount(
+        tester,
+        fit: true,
+        theme: theme.copyWith(verseTextColor: Colors.blue),
+      );
+      expect(markersBuilt, greaterThan(0));
+      expect(reads, markersBuilt);
       expect(tester.takeException(), isNull);
     },
   );

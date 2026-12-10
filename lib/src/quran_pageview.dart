@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'qcf_theme_data.dart';
 import 'qcf_page.dart';
 import 'data/fastaqim_quran.dart';
@@ -36,6 +37,18 @@ class PageviewQuran extends StatefulWidget {
   /// Opt in to bounded vertical spacing for Hafs portrait pages.
   final bool fitPageHeight;
 
+  /// Keep fixed artwork at full width in short viewports, scrolling vertically.
+  final bool fitPageWidth;
+
+  /// Top + bottom margin to leave clear when [fitPageHeight] expands spacing.
+  final double fitVerticalMargin;
+
+  /// Upper bound on line-height expansion ratio used by [fitPageHeight].
+  final double fitMaxExtraLineFraction;
+
+  /// Upper bound on added logical pixels per line used by [fitPageHeight].
+  final double fitMaxExtraLinePixels;
+
   /// Optional callback when page changes. Provides 1-based page number.
   final ValueChanged<int>? onPageChanged;
 
@@ -64,6 +77,17 @@ class PageviewQuran extends StatefulWidget {
   /// Hafs keeps its end marker; Warsh outlines the original ayah region.
   final bool Function(int surahNumber, int verseNumber)? isVerseHidden;
 
+  /// Page-scoped visibility, including separate fragments of continued ayahs.
+  /// When present, takes precedence over [isVerseHidden].
+  final bool Function(int page, int surah, int verse)? isPageVerseHidden;
+
+  /// Listen to changes in one page without rebuilding the PageView or its
+  /// other retained pages. The caller owns these listenables.
+  final Listenable? Function(int page)? pageListenable;
+
+  /// Page-aware short taps. When present, takes precedence over [onTap].
+  final void Function(int page, int surah, int verse)? onPageAyahTap;
+
   /// Long-press callbacks that include the pressed verse info.
   final void Function(int surahNumber, int verseNumber)? onLongPress;
   final void Function(int surahNumber, int verseNumber)? onLongPressUp;
@@ -86,6 +110,10 @@ class PageviewQuran extends StatefulWidget {
   /// Default is 5 (keeps 11 pages in memory at most).
   final int windowSize;
 
+  /// Render two pages side-by-side like an authentic open book (مصحف مفتوح).
+  /// Right page is odd (1, 3, 5...), left page is even (2, 4, 6...).
+  final bool isSpreadMode;
+
   const PageviewQuran({
     super.key,
     this.initialPageNumber = 1,
@@ -100,11 +128,18 @@ class PageviewQuran extends StatefulWidget {
     this.sp = 1,
     this.h = 1,
     this.fitPageHeight = false,
+    this.fitPageWidth = false,
+    this.fitVerticalMargin = 0.0,
+    this.fitMaxExtraLineFraction = 0.12,
+    this.fitMaxExtraLinePixels = 6.0,
     this.theme,
     this.textColor = const Color(0xFF000000),
     this.pageBackgroundColor = const Color(0xFFFFFFFF),
     this.verseBackgroundColor,
     this.isVerseHidden,
+    this.isPageVerseHidden,
+    this.pageListenable,
+    this.onPageAyahTap,
     this.onLongPress,
     this.onLongPressUp,
     this.onLongPressCancel,
@@ -112,6 +147,7 @@ class PageviewQuran extends StatefulWidget {
     this.onTap,
     this.physics,
     this.windowSize = 5,
+    this.isSpreadMode = false,
   }) : assert(initialPageNumber >= 1 && initialPageNumber <= totalPagesCount);
 
   @override
@@ -120,7 +156,7 @@ class PageviewQuran extends StatefulWidget {
 
 class _PageviewQuranState extends State<PageviewQuran> {
   PageController? _internalController;
-  late int _currentPage;
+  late final ValueNotifier<int> _currentPage;
 
   PageController get _controller => widget.controller ?? _internalController!;
 
@@ -129,13 +165,19 @@ class _PageviewQuranState extends State<PageviewQuran> {
   @override
   void initState() {
     super.initState();
-    _currentPage =
-        widget.controller == null
-            ? widget.initialPageNumber
-            : widget.controller!.initialPage + 1;
+    _currentPage = ValueNotifier(
+      widget.controller == null
+          ? widget.initialPageNumber
+          : (widget.isSpreadMode
+              ? widget.controller!.initialPage * 2 + 1
+              : widget.controller!.initialPage + 1),
+    );
     if (_ownsController) {
       _internalController = PageController(
-        initialPage: widget.initialPageNumber - 1,
+        initialPage:
+            widget.isSpreadMode
+                ? (widget.initialPageNumber - 1) ~/ 2
+                : widget.initialPageNumber - 1,
       );
     }
   }
@@ -143,10 +185,19 @@ class _PageviewQuranState extends State<PageviewQuran> {
   @override
   void didUpdateWidget(PageviewQuran oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.controller == widget.controller) return;
-    if (widget.controller == null) {
-      _internalController = PageController(initialPage: _currentPage - 1);
-    } else {
+    final layoutChanged = oldWidget.isSpreadMode != widget.isSpreadMode;
+    if (_ownsController &&
+        (oldWidget.controller != widget.controller || layoutChanged)) {
+      _internalController?.dispose();
+      _internalController = PageController(
+        initialPage:
+            widget.isSpreadMode
+                ? (_currentPage.value - 1) ~/ 2
+                : _currentPage.value - 1,
+        // Saved offsets refer to page indices in the previous layout.
+        keepPage: !layoutChanged,
+      );
+    } else if (oldWidget.controller != widget.controller) {
       _internalController?.dispose();
       _internalController = null;
     }
@@ -155,58 +206,162 @@ class _PageviewQuranState extends State<PageviewQuran> {
   @override
   void dispose() {
     _internalController?.dispose();
+    _currentPage.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final effectiveTheme = widget.theme ?? const QcfThemeData();
+    final totalPages =
+        widget.riwayah == QuranRiwayah.warsh
+            ? widget.warshMushaf?.pageCount ?? totalPagesCount
+            : totalPagesCount;
+    final isSpread = widget.isSpreadMode;
+    final spreadCount = (totalPages / 2).ceil();
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Container(
         color: widget.theme?.pageBackgroundColor ?? widget.pageBackgroundColor,
         child: PageView.builder(
+          // A new layout must not absorb the old ScrollPosition's page index.
+          key: ValueKey(widget.isSpreadMode),
           physics: widget.physics,
           controller: _controller,
           reverse: false, // right-to-left paging order
           // Disable implicit preloading — we manage the cache window ourselves.
           allowImplicitScrolling: false,
-          itemCount:
-              widget.riwayah == QuranRiwayah.warsh
-                  ? widget.warshMushaf?.pageCount ?? totalPagesCount
-                  : totalPagesCount,
+          itemCount: isSpread ? spreadCount : totalPages,
           onPageChanged: (index) {
-            final newPage = index + 1; // 1-based
-            // Rebuild so QcfPage widgets outside the new window release memory.
-            setState(() => _currentPage = newPage);
+            final newPage = isSpread ? (index * 2 + 1) : (index + 1); // 1-based
+            // Only keep-alive eligibility changes. Retained Quran paragraphs
+            // do not need rebuilding when a different page becomes current.
+            _currentPage.value = newPage;
             widget.onPageChanged?.call(newPage);
           },
           itemBuilder: (context, index) {
-            final pageNumber = index + 1; // 1-based page
-            return RepaintBoundary(
-              child: QcfPage(
+            final pageVisibility = widget.isPageVerseHidden;
+            final pageTap = widget.onPageAyahTap;
+
+            Widget buildSinglePage(int pageNumber) {
+              if (pageNumber < 1 || pageNumber > totalPages) {
+                return const SizedBox.shrink();
+              }
+              Widget buildPage(BuildContext context) => QcfPage(
                 pageNumber: pageNumber,
                 riwayah: widget.riwayah,
                 warshMushaf: widget.warshMushaf,
                 warshPagePictureBuilder: widget.warshPagePictureBuilder,
                 warshLoadingBuilder: widget.warshLoadingBuilder,
                 onAyahTap: widget.onAyahTap,
-                currentPage: _currentPage,
+                currentPage: _currentPage.value,
+                currentPageListenable: _currentPage,
                 windowSize: widget.windowSize,
                 fontSize: widget.fontSize,
                 verseBackgroundColor: widget.verseBackgroundColor,
-                isVerseHidden: widget.isVerseHidden,
+                isVerseHidden:
+                    pageVisibility == null
+                        ? widget.isVerseHidden
+                        : (surah, verse) =>
+                            pageVisibility(pageNumber, surah, verse),
                 onLongPress: widget.onLongPress,
                 onLongPressUp: widget.onLongPressUp,
                 onLongPressCancel: widget.onLongPressCancel,
                 onLongPressDown: widget.onLongPressDown,
-                onTap: widget.onTap,
+                onTap:
+                    pageTap == null
+                        ? widget.onTap
+                        : (surah, verse) => pageTap(pageNumber, surah, verse),
                 sp: widget.sp,
                 h: widget.h,
                 fitPageHeight: widget.fitPageHeight,
+                fitPageWidth: widget.fitPageWidth,
+                fitVerticalMargin: widget.fitVerticalMargin,
+                fitMaxExtraLineFraction: widget.fitMaxExtraLineFraction,
+                fitMaxExtraLinePixels: widget.fitMaxExtraLinePixels,
                 theme: effectiveTheme,
-              ),
-            );
+              );
+              final changes = widget.pageListenable?.call(pageNumber);
+              return RepaintBoundary(
+                child:
+                    changes == null
+                        ? buildPage(context)
+                        : ListenableBuilder(
+                          listenable: changes,
+                          builder: (context, _) => buildPage(context),
+                        ),
+              );
+            }
+
+            final spineColor = (widget.theme?.verseTextColor ?? Colors.black);
+            final Widget pageWidget;
+
+            if (!isSpread) {
+              pageWidget = buildSinglePage(index + 1);
+            } else {
+              // In authentic printed Mushaf (RTL):
+              // Right page is odd (2*index + 1): 1, 3, 5, 7...
+              // Left page is even (2*index + 2): 2, 4, 6, 8...
+              final rightPageNum = index * 2 + 1;
+              final leftPageNum = index * 2 + 2;
+
+              pageWidget = Row(
+                textDirection: TextDirection.rtl,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder:
+                          (context, constraints) => MediaQuery(
+                            data: MediaQuery.of(context).copyWith(
+                              size: Size(
+                                constraints.maxWidth,
+                                constraints.maxHeight,
+                              ),
+                            ),
+                            child: buildSinglePage(rightPageNum),
+                          ),
+                    ),
+                  ),
+                  // Authentic center spine crease / divider with book fold shadow
+                  Container(
+                    width: 6.0,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          spineColor.withValues(alpha: 0.02),
+                          spineColor.withValues(alpha: 0.12),
+                          spineColor.withValues(alpha: 0.02),
+                        ],
+                      ),
+                    ),
+                    child: Center(
+                      child: Container(
+                        width: 1.0,
+                        color: spineColor.withValues(alpha: 0.22),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder:
+                          (context, constraints) => MediaQuery(
+                            data: MediaQuery.of(context).copyWith(
+                              size: Size(
+                                constraints.maxWidth,
+                                constraints.maxHeight,
+                              ),
+                            ),
+                            child: buildSinglePage(leftPageNum),
+                          ),
+                    ),
+                  ),
+                ],
+              );
+            }
+
+            return pageWidget;
           },
         ),
       ),

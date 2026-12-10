@@ -11,6 +11,11 @@ implemented. Release `0.1.0` introduces `fastaqim_quran`, replacing the former
 [CHANGELOG.md](CHANGELOG.md) and the
 [historical release record](doc/PUBLISHED_RELEASE.md).
 
+Version `0.2.0` adds opt-in two-page spreads, reading zoom, word tracking,
+full-width Warsh scrolling, and page-retention improvements. See
+[upgrading from 0.1.x](doc/MIGRATION.md#upgrading-from-01x-to-020) for the updated
+line-spacing default and the new optional APIs.
+
 [العربية](README.ar.md) · [Documentation](doc/README.md) ·
 [API reference](doc/API.md) · [Demo](example/README.md) ·
 [Use policy](USE_POLICY.md) · [Support](SUPPORT.md)
@@ -41,7 +46,7 @@ For the hosted release under the new name:
 
 ```yaml
 dependencies:
-  fastaqim_quran: ^0.1.0
+  fastaqim_quran: ^0.2.0
 ```
 
 Publishing instructions and hosted verification are tracked in

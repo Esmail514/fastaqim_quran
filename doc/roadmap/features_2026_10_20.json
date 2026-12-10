@@ -1,0 +1,1818 @@
+{
+  "date": "2026-10-20",
+  "repository": "Esmail514/fastaqim_quran",
+  "snapshot_utc": "2026-10-20T23:06:03.781665+00:00",
+  "sources": {
+    "local": {
+      "title": "Fastaqim Quran: current README and API",
+      "url": "https://github.com/Esmail514/fastaqim_quran#readme"
+    },
+    "words": {
+      "title": "Current word-reference constraints",
+      "url": "https://github.com/Esmail514/fastaqim_quran/blob/main/doc/WORD_REFERENCES.md"
+    },
+    "quran": {
+      "title": "quran package",
+      "url": "https://pub.dev/packages/quran"
+    },
+    "library": {
+      "title": "quran_library package",
+      "url": "https://pub.dev/packages/quran_library"
+    },
+    "library_changes": {
+      "title": "quran_library changelog",
+      "url": "https://pub.dev/packages/quran_library/changelog"
+    },
+    "plus": {
+      "title": "qcf_quran_plus package",
+      "url": "https://pub.dev/packages/qcf_quran_plus"
+    },
+    "qcf": {
+      "title": "qcf_quran: upstream baseline",
+      "url": "https://pub.dev/packages/qcf_quran"
+    },
+    "quran_flutter": {
+      "title": "quran_flutter package",
+      "url": "https://pub.dev/packages/quran_flutter"
+    },
+    "flutter_quran": {
+      "title": "flutter_quran package",
+      "url": "https://pub.dev/packages/flutter_quran"
+    },
+    "islam": {
+      "title": "islam_flutter: additional specialized reference",
+      "url": "https://pub.dev/packages/islam_flutter"
+    },
+    "just_audio": {
+      "title": "just_audio official package",
+      "url": "https://pub.dev/packages/just_audio"
+    },
+    "audio_service": {
+      "title": "audio_service official package",
+      "url": "https://pub.dev/packages/audio_service"
+    },
+    "timing": {
+      "title": "MP3Quran Timing API",
+      "url": "https://www.mp3quran.net/eng/timing-api"
+    },
+    "everyayah": {
+      "title": "EveryAyah Warsh recordings",
+      "url": "https://everyayah.com/data/warsh/"
+    },
+    "qf": {
+      "title": "Quran Foundation SDK and runtime boundaries",
+      "url": "https://api-docs.quran.foundation/docs/sdk/javascript/"
+    },
+    "qf_audio": {
+      "title": "Quran Foundation Audio API",
+      "url": "https://api-docs.quran.foundation/docs/sdk/javascript/audio/"
+    },
+    "qf_resources": {
+      "title": "Quran Foundation Resources API",
+      "url": "https://api-docs.quran.foundation/docs/sdk/javascript/resources/"
+    },
+    "qf_terms": {
+      "title": "Quran Foundation developer terms (2026-10-11)",
+      "url": "https://api-docs.quran.com/legal/developer-terms/"
+    },
+    "qf_sync": {
+      "title": "Quran Foundation Content Sync guide",
+      "url": "https://api-docs.quran.foundation/docs/tutorials/content-sync/getting-started/"
+    },
+    "qf_appstate": {
+      "title": "Quran Foundation App State: pre-live status",
+      "url": "https://api-docs.quran.foundation/docs/sdk/javascript/app-state/"
+    },
+    "quranenc": {
+      "title": "QuranEnc official resources and API",
+      "url": "https://quranenc.com/en/home"
+    },
+    "corpus": {
+      "title": "Quranic Arabic Corpus morphology search",
+      "url": "https://corpus.quran.com/morphologicalsearch.jsp"
+    },
+    "corpus_download": {
+      "title": "Quranic Arabic Corpus data and notices",
+      "url": "https://corpus.quran.com/download/"
+    },
+    "qul": {
+      "title": "Quranic Universal Library resources",
+      "url": "https://qul.tarteel.ai/"
+    },
+    "a11y": {
+      "title": "Flutter accessibility documentation",
+      "url": "https://docs.flutter.dev/ui/accessibility"
+    },
+    "publishing": {
+      "title": "Dart automated publishing",
+      "url": "https://dart.dev/tools/pub/automated-publishing"
+    },
+    "android": {
+      "title": "Quran Android official application",
+      "url": "https://android.quran.com/"
+    },
+    "ios": {
+      "title": "Quran iOS official release notes",
+      "url": "https://github.com/quran/quran-ios/releases"
+    },
+    "goals": {
+      "title": "Quran.com reading goals and streaks",
+      "url": "https://quran.com/product-updates/quran-reading-streaks"
+    }
+  },
+  "packages": [
+    {
+      "name": "quran",
+      "version": "1.4.1",
+      "published": "2025-08-19T03:26:53.736051Z",
+      "repository": null,
+      "score": {
+        "grantedPoints": 160,
+        "maxPoints": 160,
+        "likeCount": 300,
+        "downloadCount30Days": 3134,
+        "tags": [
+          "publisher:aqeelshamz.com",
+          "sdk:flutter",
+          "platform:android",
+          "platform:ios",
+          "platform:windows",
+          "platform:linux",
+          "platform:macos",
+          "platform:web",
+          "is:null-safe",
+          "is:wasm-ready",
+          "is:dart3-compatible",
+          "license:mit",
+          "license:fsf-libre",
+          "license:osi-approved"
+        ]
+      },
+      "source": "https://pub.dev/api/packages/quran",
+      "score_source": "https://pub.dev/api/packages/quran/score"
+    },
+    {
+      "name": "quran_library",
+      "version": "5.0.1",
+      "published": "2026-09-23T03:35:36.796032Z",
+      "repository": null,
+      "score": {
+        "grantedPoints": 150,
+        "maxPoints": 160,
+        "likeCount": 88,
+        "downloadCount30Days": 2137,
+        "tags": [
+          "publisher:alheekmahlib.com",
+          "sdk:flutter",
+          "platform:android",
+          "platform:ios",
+          "platform:windows",
+          "platform:linux",
+          "platform:macos",
+          "platform:web",
+          "is:plugin",
+          "is:null-safe",
+          "is:built-in-kotlin",
+          "is:dart3-compatible",
+          "license:mit",
+          "license:fsf-libre",
+          "license:osi-approved"
+        ]
+      },
+      "source": "https://pub.dev/api/packages/quran_library",
+      "score_source": "https://pub.dev/api/packages/quran_library/score"
+    },
+    {
+      "name": "qcf_quran_plus",
+      "version": "0.1.1",
+      "published": "2026-10-14T18:30:23.229347Z",
+      "repository": "https://github.com/hussein12347/qcf_quran_plus",
+      "score": {
+        "grantedPoints": 160,
+        "maxPoints": 160,
+        "likeCount": 26,
+        "downloadCount30Days": 3876,
+        "tags": [
+          "sdk:flutter",
+          "platform:android",
+          "platform:ios",
+          "platform:windows",
+          "platform:linux",
+          "platform:macos",
+          "is:null-safe",
+          "is:dart3-compatible",
+          "license:mit",
+          "license:fsf-libre",
+          "license:osi-approved"
+        ]
+      },
+      "source": "https://pub.dev/api/packages/qcf_quran_plus",
+      "score_source": "https://pub.dev/api/packages/qcf_quran_plus/score"
+    },
+    {
+      "name": "qcf_quran",
+      "version": "0.0.5",
+      "published": "2026-02-26T23:27:27.557574Z",
+      "repository": "https://github.com/m4hmoud-atef/qcf_quran",
+      "score": {
+        "grantedPoints": 140,
+        "maxPoints": 160,
+        "likeCount": 28,
+        "downloadCount30Days": 802,
+        "tags": [
+          "has:topic",
+          "sdk:flutter",
+          "platform:android",
+          "platform:ios",
+          "platform:windows",
+          "platform:linux",
+          "platform:macos",
+          "platform:web",
+          "is:null-safe",
+          "is:wasm-ready",
+          "is:dart3-compatible",
+          "license:mit",
+          "license:fsf-libre",
+          "license:osi-approved",
+          "has:screenshot",
+          "topic:flutter",
+          "topic:quran",
+          "topic:arabic",
+          "topic:fonts",
+          "topic:qcf"
+        ]
+      },
+      "source": "https://pub.dev/api/packages/qcf_quran",
+      "score_source": "https://pub.dev/api/packages/qcf_quran/score"
+    },
+    {
+      "name": "quran_flutter",
+      "version": "1.0.3",
+      "published": "2025-01-06T16:48:13.547251Z",
+      "repository": null,
+      "score": {
+        "grantedPoints": 160,
+        "maxPoints": 160,
+        "likeCount": 32,
+        "downloadCount30Days": 68,
+        "tags": [
+          "publisher:waqaralisiyal.com",
+          "sdk:flutter",
+          "platform:android",
+          "platform:ios",
+          "platform:windows",
+          "platform:linux",
+          "platform:macos",
+          "platform:web",
+          "is:null-safe",
+          "is:wasm-ready",
+          "is:dart3-compatible",
+          "license:mit",
+          "license:fsf-libre",
+          "license:osi-approved"
+        ]
+      },
+      "source": "https://pub.dev/api/packages/quran_flutter",
+      "score_source": "https://pub.dev/api/packages/quran_flutter/score"
+    },
+    {
+      "name": "flutter_quran",
+      "version": "0.0.5",
+      "published": "2026-05-19T15:51:22.887318Z",
+      "repository": null,
+      "score": {
+        "grantedPoints": 140,
+        "maxPoints": 160,
+        "likeCount": 24,
+        "downloadCount30Days": 141,
+        "tags": [
+          "sdk:flutter",
+          "platform:android",
+          "platform:ios",
+          "platform:windows",
+          "platform:linux",
+          "platform:macos",
+          "platform:web",
+          "is:null-safe",
+          "is:dart3-compatible",
+          "license:mit",
+          "license:fsf-libre",
+          "license:osi-approved"
+        ]
+      },
+      "source": "https://pub.dev/api/packages/flutter_quran",
+      "score_source": "https://pub.dev/api/packages/flutter_quran/score"
+    },
+    {
+      "name": "islam_flutter",
+      "version": "0.0.5",
+      "published": "2026-08-18T16:28:47.103453Z",
+      "repository": "https://github.com/bqubique/islam_flutter",
+      "score": {
+        "grantedPoints": 160,
+        "maxPoints": 160,
+        "likeCount": 2,
+        "downloadCount30Days": 70,
+        "tags": [
+          "publisher:qubique.io",
+          "has:topic",
+          "sdk:flutter",
+          "platform:android",
+          "platform:ios",
+          "platform:macos",
+          "is:null-safe",
+          "is:dart3-compatible",
+          "license:mit",
+          "license:fsf-libre",
+          "license:osi-approved",
+          "topic:islam",
+          "topic:religion"
+        ]
+      },
+      "source": "https://pub.dev/api/packages/islam_flutter",
+      "score_source": "https://pub.dev/api/packages/islam_flutter/score"
+    },
+    {
+      "name": "fastaqim_quran",
+      "version": "0.1.0",
+      "published": "2026-10-18T10:52:31.369917Z",
+      "repository": "https://github.com/Esmail514/fastaqim_quran",
+      "score": {
+        "grantedPoints": 160,
+        "maxPoints": 160,
+        "likeCount": 0,
+        "downloadCount30Days": 0,
+        "tags": [
+          "is:recent",
+          "has:topic",
+          "sdk:flutter",
+          "platform:android",
+          "platform:ios",
+          "platform:windows",
+          "platform:linux",
+          "platform:macos",
+          "platform:web",
+          "is:null-safe",
+          "is:wasm-ready",
+          "is:dart3-compatible",
+          "license:mit",
+          "license:fsf-libre",
+          "license:osi-approved",
+          "topic:flutter",
+          "topic:quran",
+          "topic:arabic",
+          "topic:fonts",
+          "topic:qcf"
+        ]
+      },
+      "source": "https://pub.dev/api/packages/fastaqim_quran",
+      "score_source": "https://pub.dev/api/packages/fastaqim_quran/score"
+    }
+  ],
+  "features": [
+    {
+      "id": "F01",
+      "title": "توحيد واجهة بيانات القرآن مع حفظ الرواية والطبعة ونظام العد",
+      "area": "core",
+      "priority": "P1",
+      "effort": "L",
+      "layer": "core",
+      "current": "دوال البيانات العامة خاصة بحفص؛ ورش له WarshMushaf منفصل. المراجع الحالية تحمل الرواية دون هوية طبعة أو طريق.",
+      "benefit": "واجهة واحدة تمنع خلط بيانات حفص وورش وتقلل الشروط المتكررة في التطبيقات.",
+      "scope": [
+        "تصميم QuranCorpus وEditionDescriptor وcapabilities للنص والصفحات والفهارس والمصادر؛ أسماء API مقترحة وليست التزامًا نهائيًا.",
+        "تقديم adapters للواجهات الحالية ومراجع قابلة للتسلسل مع تعريف الطبعة والطريق والعد عند انطباقها."
+      ],
+      "acceptance": [
+        "قراءة آيات حفص وورش عبر العقد نفسه مع أعداد الآيات الصحيحة لكل طبعة.",
+        "رفض المراجع غير الصالحة في release mode، وعدم التحويل بين الروايات بتساوي الأرقام.",
+        "استمرار أمثلة API القديمة ودليل انتقال قبل أي تغيير كاسر."
+      ],
+      "dependencies": [
+        "F06"
+      ],
+      "sources": [
+        "local",
+        "quran_flutter"
+      ],
+      "research": false
+    },
+    {
+      "id": "F02",
+      "title": "فهرس تنقل موحد للسور والأجزاء والأحزاب والأرباع والسجدات",
+      "area": "core",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "core + edition data",
+      "current": "توجد بيانات سور وأجزاء وصفحات وأرباع لحفص، لكنها ليست واجهة عامة موحدة ومكتملة للروايتين.",
+      "benefit": "بناء قوائم تنقل دقيقة دون أن يعيد كل تطبيق تركيب الفهارس أو يستعير ترقيم رواية أخرى.",
+      "scope": [
+        "إتاحة lookup واتجاه عكسي من الآية إلى القسم ومن القسم إلى نطاقه مع بيانات المصدر.",
+        "تغطية الآيات الممتدة عبر الصفحات، وإعلان عدم توفر بيانات الحزب أو السجدة بدل اختراعها."
+      ],
+      "acceptance": [
+        "اختبارات أول وآخر عنصر وحدود الأقسام والصفحات.",
+        "ربط كل سجل بالطبعة ومصدر موثق؛ لا توريث فهرس حفص إلى ورش.",
+        "مثال فهرس قابل للبحث مع أرقام عربية وغربية حسب لغة التطبيق."
+      ],
+      "dependencies": [
+        "F01"
+      ],
+      "sources": [
+        "plus",
+        "flutter_quran"
+      ],
+      "research": false
+    },
+    {
+      "id": "F03",
+      "title": "فصل النواة والخطوط والطبعات إلى باكجات أو حزم اختيارية",
+      "area": "core",
+      "priority": "P1",
+      "effort": "L",
+      "layer": "distribution architecture",
+      "current": "التوزيع الحالي يجمع خطوط الصفحات والبيانات والأصول في باكج واحد؛ أرشيف الإصدار 0.1.0 يقارب 55 MB.",
+      "benefit": "مستخدم البيانات فقط أو رواية واحدة لا يتحمل تلقائيًا كل الأصول واعتماديات الميزات المستقبلية.",
+      "scope": [
+        "توثيق قرار معماري بين باكجات شقيقة وحزم تنزيل، وفصل نماذج Dart الخفيفة حيث يكون ذلك عمليًا.",
+        "اقتراح طبقات core وrendering وedition packs وaudio/study/storage adapters؛ تبقى الواجهة الحالية facade متوافقة إن أمكن."
+      ],
+      "acceptance": [
+        "قياس archive وحجم تطبيق فعلي لسيناريو بيانات فقط وحفص فقط وورش فقط قبل الفصل وبعده.",
+        "عدم إضافة مشغل أو ميكروفون أو قاعدة بيانات إجبارية إلى مستخدم العرض.",
+        "توثيق انتقال مفاتيح الخطوط والأصول والإصدارات؛ عدم كسر التطبيقات بصمت."
+      ],
+      "dependencies": [],
+      "sources": [
+        "local",
+        "library"
+      ],
+      "research": false
+    },
+    {
+      "id": "F04",
+      "title": "مدير تنزيل حزم موارد موثقة مع الاستئناف والتحقق والمساحة",
+      "area": "core",
+      "priority": "P1",
+      "effort": "L",
+      "layer": "optional resource adapter",
+      "current": "توجد manifests واستيراد يتحقق من البصمات، لكن لا يوجد مدير تنزيل دائم داخل التطبيق.",
+      "benefit": "تنزيل صور أو توقيتات أو كتب عند الطلب مع معرفة ما اكتمل وما يمكن استخدامه دون اتصال.",
+      "scope": [
+        "manifest بإصدار وحجم وبصمة ومصدر؛ queue محدودة وإيقاف واستئناف وإلغاء وتقدم وحذف.",
+        "تخزين مرحلي ثم تفعيل ذري للحزمة الصحيحة، وسياسة مساحة وشبكة يحددها التطبيق وواجهة تخزين قابلة للحقن."
+      ],
+      "acceptance": [
+        "قتل التطبيق أثناء التنزيل ثم استئنافه بأمان أو إعادة التنزيل إذا لم يدعم الخادم Range.",
+        "ملف ناقص أو SHA خاطئ لا يصبح موردًا جاهزًا، وتحديث فاشل يحافظ على النسخة الصالحة.",
+        "اختبارات offline بعد التنزيل، وانقطاع الشبكة وامتلاء القرص وإلغاء العمليات."
+      ],
+      "dependencies": [
+        "F03",
+        "F06"
+      ],
+      "sources": [
+        "islam",
+        "local"
+      ],
+      "research": false
+    },
+    {
+      "id": "F05",
+      "title": "حزمة ورش كاملة اختيارية لعرض جميع الصفحات دون إنترنت",
+      "area": "core",
+      "priority": "P1",
+      "effort": "M",
+      "layer": "Warsh edition pack",
+      "current": "نص ورش وخطه وهندسته محلية، لكن صور الصفحات 4–604 تأتي افتراضيًا من الشبكة؛ يوجد pictureBuilder مخصص بالفعل.",
+      "benefit": "تحويل إمكانية العرض المحلي المخصص إلى تجربة تنزيل واستخدام جاهزة لكل صفحات ورش.",
+      "scope": [
+        "إعداد حزمة SVG مطابقة لنفس الطبعة والهندسة وبمصدر وحقوق موثقين، وربطها بمدير الموارد.",
+        "خيارات تنزيل نطاق أو الجميع وإظهار حجم التنزيل وحالة الجاهزية وإزالة الحزمة."
+      ],
+      "acceptance": [
+        "اختبار صفحات 1 و3 و4 و604 دون شبكة بعد التنزيل، مع النقر والتظليل والإخفاء.",
+        "عدم تحميل كامل الحزمة لفتح أول صفحة؛ واجهة واضحة للصفحات غير المنزلة.",
+        "رفض صورة من إصدار لا يطابق هندسة النقر؛ الحفاظ على أرقام الآيات وطبقة العلامات.",
+        "طبقة أرقام الآيات والعلامات اللازمة للإخفاء تعمل محليًا أيضًا دون أي طلب شبكة، مع renderer الافتراضي أو builder المخصص المختبر."
+      ],
+      "dependencies": [
+        "F04"
+      ],
+      "sources": [
+        "local"
+      ],
+      "research": false
+    },
+    {
+      "id": "F06",
+      "title": "توسيع تحقق المصادر والحقوق والمراجعة البشرية لكل مورد جديد",
+      "area": "core",
+      "priority": "P1",
+      "effort": "M",
+      "layer": "data tooling",
+      "current": "هناك manifests وبصمات وأدوات استيراد وإشعارات حقوق؛ المطلوب توسيعها إلى بوابة موحدة للموارد الجديدة.",
+      "benefit": "حماية النص والرواية والطبعة أثناء نمو المكتبة بالكلمات والتراجم والتوقيتات.",
+      "scope": [
+        "schema موحد للمصدر والإصدار والطبعة والطريق والعد والحقوق ونطاق التغطية وبصمات الملفات.",
+        "تقارير diff حتمية للأصل والمخرجات وسجل اعتماد بشري مناسب لنوع البيانات، مع workflow لتصحيح الموارد."
+      ],
+      "acceptance": [
+        "تفشل إضافة مورد بلا مصدر أو هوية طبعة أو معلومات حقوق قابلة للمراجعة.",
+        "إعادة الاستيراد من النسخة المثبتة تنتج النتائج نفسها، والتغيير في النص يظهر صراحة.",
+        "الفحوص الآلية لا توصف بأنها إجازة شرعية شاملة؛ المراجعة البشرية توثق باسم الدور ونطاق التحقق."
+      ],
+      "dependencies": [],
+      "sources": [
+        "local",
+        "words",
+        "qul"
+      ],
+      "research": false
+    },
+    {
+      "id": "F07",
+      "title": "سياسة ذاكرة وتحميل مسبق وإلغاء للصور والهندسة",
+      "area": "core",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "rendering + resources",
+      "current": "توجد نافذة احتفاظ بصفحات العرض، بينما مخزن هندسة WarshMushaf يحتفظ futures بلا سياسة eviction عامة.",
+      "benefit": "استقرار الذاكرة بعد التنقل الطويل مع تقليل الطلبات التي لم تعد مفيدة.",
+      "scope": [
+        "حدود configurable للكاش حسب عدد الموارد أو حجمها، وprefetch محدود حول الصفحة الحالية.",
+        "إلغاء أو تجاهل نتائج التحميل القديم عند تغيير الطبعة وإتاحة clear/dispose مع تحديد الملكية."
+      ],
+      "acceptance": [
+        "قياس تقليب 100 ثم 604 صفحة على أجهزة معلنة قبل التحسين وبعده.",
+        "عدم التخلص من موارد يملكها التطبيق، وعدم إظهار صفحة من طلب قديم بعد تغيير المصدر.",
+        "اختبارات eviction وإعادة التحميل وعدم تكرار الطلب المتزامن للمورد نفسه."
+      ],
+      "dependencies": [
+        "F43"
+      ],
+      "sources": [
+        "local",
+        "plus"
+      ],
+      "research": false
+    },
+    {
+      "id": "F08",
+      "title": "عقد توسعة لإضافة روايات وطبعات مستقلة مستقبلًا",
+      "area": "core",
+      "priority": "P3",
+      "effort": "L",
+      "layer": "extension API",
+      "current": "الدعم التنفيذي حفص وورش فقط، وenum محدود بهما؛ توجد شروط عامة لإضافة الروايات في ROADMAP.",
+      "benefit": "إتاحة نمو منضبط إلى طبعات أو روايات إضافية دون نسخ محرك العرض أو الاكتفاء بإضافة اسم إلى enum.",
+      "scope": [
+        "edition plugin يعلن الموارد والقدرات والفهارس ونظام العد وطرق العرض ومصادر الصوت المتوافقة.",
+        "اختبار حزمة تجريبية مصطنعة لتقييم العقد؛ اختيار الرواية التالية لاحقًا بعد توفر المصدر والمراجعة."
+      ],
+      "acceptance": [
+        "الحزمة غير المكتملة تعلن قدراتها الناقصة ولا تعرض رواية أخرى كبديل صامت.",
+        "رفض تكرار هوية طبعة أو خلط النص والخط والهندسة.",
+        "لا إعلان دعم رواية حقيقية قبل اكتمال بياناتها واختبارها ومراجعتها البشرية."
+      ],
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "sources": [
+        "local"
+      ],
+      "research": true
+    },
+    {
+      "id": "F09",
+      "title": "متحكم قراءة موحد للانتقال بالآية والنطاق والروابط والاستعادة",
+      "area": "reader",
+      "priority": "P1",
+      "effort": "M",
+      "layer": "core + widgets",
+      "current": "PageController داخلي أو خارجي وcallbacks متاحة؛ لا يوجد controller دلالي موحد لكل أوضاع القراءة.",
+      "benefit": "الانتقال من نتيجة بحث أو علامة أو تلاوة إلى المرجع الصحيح دون حساب أرقام الصفحات في كل تطبيق.",
+      "scope": [
+        "QuranReaderController مقترح: goToAyah/goToPage/goToRange وحالة المرجع الظاهر وسجل رجوع اختياري.",
+        "ترميز وفك روابط مستقلة عن router التطبيق وتحويل واضح بين pageNumber وpageIndex.",
+        "هذا المتحكم يملك التنقل والحالة المؤقتة فقط؛ آخر موضع وتاريخ القراءة الدائمان من مسؤولية F35."
+      ],
+      "acceptance": [
+        "المرجع والطبعة يبقيان صحيحين بعد إعادة إنشاء الشاشة أو تغيير نمط العرض.",
+        "اختبارات آية ممتدة على صفحتين وأول وآخر صفحة ورابط غير صالح.",
+        "عدم dispose لمتحكم يملكه التطبيق؛ توثيق تضارب الانتقال اليدوي والمتابعة الصوتية."
+      ],
+      "dependencies": [
+        "F01"
+      ],
+      "sources": [
+        "flutter_quran",
+        "library"
+      ],
+      "research": false
+    },
+    {
+      "id": "F10",
+      "title": "عرض صفحتين وتكبير وتحريك متوافق مع التابلت والوضع الأفقي",
+      "area": "reader",
+      "priority": "P2",
+      "effort": "L",
+      "layer": "reader widgets",
+      "current": "عرض الصفحات المفردة والنص المتدفق متاح؛ لا توجد تجربة صفحتين وتكبير متكاملة.",
+      "benefit": "قراءة مريحة على التابلت وسطح المكتب مع الحفاظ على مواضع النقر والطباعة الأصلية.",
+      "scope": [
+        "تخطيط مفرد أو صفحتين وفق المساحة واختيار التطبيق مع ترتيب RTL صحيح.",
+        "zoom/pan اختياري مع تحويل إحداثيات التفاعل والتنسيق مع سحب الصفحات."
+      ],
+      "acceptance": [
+        "حالات الفاتحة والصفحة المفردة الأخيرة والتحول بين orientation لا تفقد موضع القراءة.",
+        "اختبارات نقر حفص وورش بعد zoom/pan/resize.",
+        "إمكانية مصحف بجوار لوحة تفسير على الشاشة العريضة دون فرض عرض مزدوج دائم."
+      ],
+      "dependencies": [
+        "F09"
+      ],
+      "sources": [
+        "plus",
+        "library_changes"
+      ],
+      "research": false
+    },
+    {
+      "id": "F11",
+      "title": "قارئ سور رأسي افتراضي مع آية وتفسير وترجمة قابلة للبناء",
+      "area": "reader",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "optional reader widgets",
+      "current": "QcfVerses يعرض نص آيات متدفقًا، لكنه ليس قائمة دراسة افتراضية كاملة بمتحكم موضع وبناة موارد.",
+      "benefit": "بناء شاشة قراءة ودراسة طويلة دون إنشاء آلاف الwidgets أو إعادة تنفيذ الانتقال للآية.",
+      "scope": [
+        "قائمة lazy للآيات مع ayahBuilder ومواضع اختيارية للترجمة والتفسير والأدوات.",
+        "تتبع الآية الظاهرة والانتقال المباشر وتمرير تلقائي اختياري يتوقف مع تدخل المستخدم."
+      ],
+      "acceptance": [
+        "عرض سورة طويلة مع بناء العناصر المرئية فقط واختبار استعادة الموضع.",
+        "تعمل القائمة دون موارد دراسة، ولا تعيد طلب التفسير من build.",
+        "دعم TextScaler وRTL/LTR وعدم خلط مراجع الموارد عند تغيير الرواية."
+      ],
+      "dependencies": [
+        "F01",
+        "F09"
+      ],
+      "sources": [
+        "plus",
+        "library_changes"
+      ],
+      "research": false
+    },
+    {
+      "id": "F12",
+      "title": "نسخ ومشاركة الآية والنطاق بنص Unicode وتصدير بطاقة اختيارية",
+      "area": "reader",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "core formatter + optional export adapter",
+      "current": "يتوفر النقر والضغط المطول والنص المقروء؛ لا توجد أدوات مشاركة أو formatter نطاق جاهز.",
+      "benefit": "مشاركة نص صالح خارج التطبيق مع الرواية والمرجع بدل محارف خطوط QCF غير المقروءة.",
+      "scope": [
+        "formatter للنص والمرجع والنطاق مع action-menu builders للنسخ والمشاركة دون menu مفروض.",
+        "adapter اختياري لبطاقة صورة مع خط مرخص وإسناد المصدر؛ التصدير الطباعي المتقدم مرحلة لاحقة داخل النطاق نفسه."
+      ],
+      "acceptance": [
+        "النسخ يستعمل النص المقروء الأصلي، وليس private-use glyphs أو نصًا مطبعًا للبحث.",
+        "الآية الممتدة بين صفحتين ترد مرة واحدة مع المرجع والطبعة.",
+        "المشاركة اختيارية من المستخدم، وتوضح سياسة التصدير وشروط مورد النص والخط."
+      ],
+      "dependencies": [
+        "F13"
+      ],
+      "sources": [
+        "plus",
+        "library_changes"
+      ],
+      "research": false
+    },
+    {
+      "id": "F13",
+      "title": "تحديد نطاق آيات وطبقات تظليل مستقلة قابلة للتركيب",
+      "area": "reader",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "selection controller",
+      "current": "تظليل الآية وcallbacks موجودة؛ لا توجد حالة تحديد نطاق موحدة أو أولوية طبقات للصوت والبحث والتحديد.",
+      "benefit": "منع أن يمحو تظليل التلاوة نتيجة البحث أو تحديد المستخدم، وتمكين أفعال على عدة آيات.",
+      "scope": [
+        "نماذج selection range وhighlight layers مع أولوية موثقة ومعرف سبب التظليل.",
+        "تحديد يمتد بين الصفحات مع menu builder وحالة قابلة للحقن من التطبيق."
+      ],
+      "acceptance": [
+        "لا يتكرر المرجع بسبب استمرار الآية على صفحتين، ويُرفض نطاق يجمع طبعتين.",
+        "التحديد يبقى بعد resize وعودة الصفحة؛ تضارب tap/long press/scroll مختبر.",
+        "الآيات المخفية لا يكشفها لون طبقة أخرى أو وصف semantics."
+      ],
+      "dependencies": [
+        "F09"
+      ],
+      "sources": [
+        "library_changes",
+        "plus"
+      ],
+      "research": false
+    },
+    {
+      "id": "F14",
+      "title": "بيانات كلمات موثقة ونقر وتظليل على مستوى الكلمة",
+      "area": "reader",
+      "priority": "P2",
+      "effort": "L",
+      "layer": "optional word dataset + renderer",
+      "current": "QuranWordReference معرّف فقط؛ لا يوجد corpus كلمات أو word hit boxes. توثيق الكلمات يسجل ثماني آيات لم تتطابق مع مقارنة خارجية سابقة.",
+      "benefit": "تمكين دراسة كلمة ونطقها ومتابعتها دون افتراض أن الحرف الرسومي أو الفصل بمسافة يمثل كلمة.",
+      "scope": [
+        "اختيار مصدر يسمح بالاستخدام المطلوب ومطابقة النص والغليف والطبعة آية آية مع تقرير coverage.",
+        "ربط word reference بالنطاق الرسومي ثم onWordTap وword highlight؛ هندسة ورش تحتاج موردًا مستقلاً."
+      ],
+      "acceptance": [
+        "الآيات غير المطابقة تعلن عدم دعم تفاعل كلمات بدل تخمين offset.",
+        "اختبارات الحروف المقطعة والعلامات والتشكيل والكلمات ذات المقاطع الصرفية المتعددة.",
+        "النقر ثابت بعد القياس والاتجاه والتكبير، ولا ينقل موضع كلمة حفص إلى ورش."
+      ],
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "sources": [
+        "words",
+        "plus"
+      ],
+      "research": false
+    },
+    {
+      "id": "F15",
+      "title": "طبقة تعليم تجويد موثقة مع مفتاح ألوان وشرح الأحكام",
+      "area": "reader",
+      "priority": "P3",
+      "effort": "L",
+      "layer": "optional teaching resource",
+      "current": "الثيمات والتظليل موجودة؛ لا توجد واجهة تعليم أحكام تجويد موثقة أو legend مستقل.",
+      "benefit": "الانتقال من عرض لون إلى شرح مصدره وحكمه مع مراعاة الرواية والطريق وإمكانية الوصول.",
+      "scope": [
+        "annotation provider مستقل عن لون النص العام، مع on/off ولوحة شرح قابلة للبناء.",
+        "تحديد مصدر كل annotation والطبعة والطريق، والحفاظ على ملفات الخطوط والصور الأصلية."
+      ],
+      "acceptance": [
+        "لا يوصف تلوين SVG كامل بأنه تجويد تفصيلي؛ لا تستنتج القاعدة من شكل اللون وحده.",
+        "اختبارات عدم تغيير النص أو التخطيط عند تشغيل الطبقة وإيقافها.",
+        "شرح نصي وتباين مناسب لا يعتمدان على اللون وحده؛ بيانات الكلمات تعتمد على F14 عند الحاجة."
+      ],
+      "dependencies": [
+        "F06",
+        "F03"
+      ],
+      "sources": [
+        "plus",
+        "qul"
+      ],
+      "research": true
+    },
+    {
+      "id": "F16",
+      "title": "قراءة كل آية بقارئ الشاشة مع أفعال ولوحة مفاتيح",
+      "area": "reader",
+      "priority": "P1",
+      "effort": "L",
+      "layer": "accessibility",
+      "current": "صفحة ورش تقدم semantics عن جاهزية الصفحة وتستثني محتواها الرسومي؛ لا توجد عقد آيات قابلة للتنقل.",
+      "benefit": "تمكين المكفوفين وضعاف البصر ومستخدمي لوحة المفاتيح من الوصول إلى النص والأفعال نفسها.",
+      "scope": [
+        "semantics لكل آية بنص Unicode واسم الرواية والسورة والمرجع، وترتيب قراءة وأفعال موثقة.",
+        "وضع قراءة متدفق ميسر وfocus/shortcuts دون إفساد منطقة لمس الصفحة الثابتة."
+      ],
+      "acceptance": [
+        "اختبارات SemanticsTester وترتيب التنقل وعدم تسريب آية مخفية في وضع التسميع.",
+        "تجربة TalkBack وVoiceOver فعلية موثقة، مع تنقل لوحة مفاتيح على سطح المكتب.",
+        "تكبير النص لا يقص الأدوات، ولا يجبر قارئ الشاشة على نطق QCF glyphs."
+      ],
+      "dependencies": [
+        "F01"
+      ],
+      "sources": [
+        "a11y"
+      ],
+      "research": false
+    },
+    {
+      "id": "F17",
+      "title": "تعريب وتوطين رسائل الباكج وأرقام الواجهة وحالاتها",
+      "area": "reader",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "localization API",
+      "current": "توجد نصوص جاهزية وأخطاء داخل الواجهات؛ الثيم لا يقدّم عقد localization شاملًا.",
+      "benefit": "استخدام المكتبة في تطبيق عربي أو بلغات أخرى مع رسائل مفهومة وقابلة للاستبدال.",
+      "scope": [
+        "delegate أو strings contract للحالات والbuttons والتلميحات وsemantics مع عربية وإنجليزية مرجعيتين.",
+        "format للأرقام والمراجع وتحديد RTL/LTR وفق النص المعروض مع fallback معروف."
+      ],
+      "acceptance": [
+        "لا تبقى نصوص واجهة ثابتة يتعذر استبدالها، ورسائل المطور التقنية منفصلة عن نص المستخدم.",
+        "اختبارات موارد لغة ناقصة وتغيير اللغة أثناء عرض المصحف.",
+        "أمثلة ترجمة وتخصيص error/loading/empty builders دون تغيير النص القرآني."
+      ],
+      "dependencies": [
+        "F16",
+        "F46"
+      ],
+      "sources": [
+        "a11y",
+        "local"
+      ],
+      "research": false
+    },
+    {
+      "id": "F18",
+      "title": "بحث typed في حفص وورش مع إجمالي وترقيم صفحات النتائج",
+      "area": "study",
+      "priority": "P1",
+      "effort": "M",
+      "layer": "core search",
+      "current": "searchWords خاص بحفص ويعيد حتى 50 نتيجة في Map قديم؛ لا يوجد بحث ورش عام أو pagination.",
+      "benefit": "بحث دقيق قابل للتوسعة يصل إلى جميع النتائج ويحفظ هوية الرواية والطبعة.",
+      "scope": [
+        "SearchQuery وSearchResult مقترحان مع exact/normalized وإجمالي مستقل وcursor أو offset/limit.",
+        "snippets ومراجع صحيحة مع توافق الدالة القديمة وعدم تغيير النص الأصلي أثناء التطبيع."
+      ],
+      "acceptance": [
+        "الوصول إلى نتيجة بعد الرقم 50 دون فقد أو تكرار، مع نتائج حفص وورش منفصلة.",
+        "اختبارات التشكيل والهمزات والعلامات القرآنية والفراغ والاستعلام الخالي.",
+        "سياسة البحث قابلة للتحديد؛ التطبيع لا يعرض بوصفه مساواة للنصين أو تحويلًا بين الروايات."
+      ],
+      "dependencies": [
+        "F01"
+      ],
+      "sources": [
+        "quran",
+        "plus",
+        "local"
+      ],
+      "research": false
+    },
+    {
+      "id": "F19",
+      "title": "بحث متقدم بالعبارة والفلاتر والترجمات مع فهرسة قابلة للإلغاء",
+      "area": "study",
+      "priority": "P2",
+      "effort": "L",
+      "layer": "optional search module",
+      "current": "البحث الموجود تطابق نصي بسيط؛ لا يوجد محرك للفلاتر والعبارات والموارد المتعددة.",
+      "benefit": "العثور على مواضع أدق والبحث داخل ترجمة محددة دون تجميد الواجهة.",
+      "scope": [
+        "دعم phrase وall/any words وفلاتر سورة وجزء ومصدر ترجمة، مع ترتيب موثق وdebounce/cancel-friendly API.",
+        "فهرس اختياري/isolates حيث يلزم، وربط normalized offsets بمقاطع النص الأصلي؛ التقريب الإملائي خيار صريح.",
+        "بحث العربية والعبارة والفلاتر يعمل مستقلًا؛ F20 مطلوب فقط لجزء البحث في التراجم."
+      ],
+      "acceptance": [
+        "نتائج المرجع الأساسية لا تتغير بين البحث المتسلسل والمفهرس لنفس السياسة.",
+        "قياس latency والذاكرة على corpus كامل وإلغاء استعلام قديم دون إظهار نتائجه.",
+        "نتيجة الترجمة تذكر المصدر واللغة؛ لا تُعرض اقتراحات التقريب كأنها نص قرآن مطابق."
+      ],
+      "dependencies": [
+        "F18"
+      ],
+      "sources": [
+        "quran",
+        "corpus"
+      ],
+      "research": false,
+      "optional_dependencies": [
+        "F20"
+      ]
+    },
+    {
+      "id": "F20",
+      "title": "عقد تراجم متعددة المصادر مع الحواشي والعرض المتوازي",
+      "area": "study",
+      "priority": "P2",
+      "effort": "L",
+      "layer": "optional study module",
+      "current": "لا توجد بيانات أو واجهة ترجمة في الباكج الحالي.",
+      "benefit": "قراءة معاني القرآن بلغات متعددة ومقارنة ترجمات معروفة مع وضوح المؤلف والمصدر.",
+      "scope": [
+        "TranslationProvider ونماذج لغة ومؤلف وناشر ونسخة وحقوق وحواشٍ، ومزود محلي أو شبكي قابل للحقن.",
+        "widgets اختيارية أسفل الآية أو بجانبها وعرض أكثر من ترجمة دون تثبيت الكتب في core."
+      ],
+      "acceptance": [
+        "الفصل البصري والدلالي بين النص القرآني والترجمة وحفظ attribution والحواشي.",
+        "فشل أو غياب ترجمة لا يمنع عرض المصحف، وتغيير المصدر يلغي الطلب القديم.",
+        "ترجمة مبنية على عد حفص لا تلصق بورش بتساوي الرقم؛ تستخدم mapping موثوقًا أو تعلن عدم التوافق."
+      ],
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "sources": [
+        "quran",
+        "quran_flutter",
+        "qf_resources"
+      ],
+      "research": false
+    },
+    {
+      "id": "F21",
+      "title": "عقد تفسير متعدد المصادر يدعم نطاق الآيات والمقارنة",
+      "area": "study",
+      "priority": "P2",
+      "effort": "L",
+      "layer": "optional study module",
+      "current": "لا توجد قاعدة تفسير أو widgets تفسير في الباكج الحالي.",
+      "benefit": "فتح تفسير الآية أو المجموعة التي يشرحها المصدر دون تكرار أو ربط مضلل.",
+      "scope": [
+        "TafsirProvider بمصدر وإصدار وحقوق ونطاق مراجع وحواشٍ، مع مختصر/كامل متى توافرا.",
+        "عرض بجانب الصفحة أو في قارئ رأسي ومقارنة مصادر، مع تنزيل اختياري عبر مدير الموارد."
+      ],
+      "acceptance": [
+        "التفسير الجماعي لعدة آيات يبقى كتلة ذات نطاق معلوم ولا يتكرر كنص مستقل لكل آية بلا توضيح.",
+        "معالجة HTML والروابط كنص موثوق محدود التنسيق، وحفظ الإسناد والحواشي.",
+        "لا خلط ترقيم حفص وورش؛ اختبار مورد غير متوفر وعودة الشبكة وتغيير المصدر."
+      ],
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "sources": [
+        "library",
+        "qf_resources"
+      ],
+      "research": false,
+      "optional_dependencies": [
+        "F04"
+      ]
+    },
+    {
+      "id": "F22",
+      "title": "محول اختياري لـ Quran Foundation عبر backend ومزامنة محتوى منضبطة",
+      "area": "study",
+      "priority": "P3",
+      "effort": "L",
+      "layer": "optional network adapter",
+      "current": "لا يتصل الباكج بـ Quran Foundation، ولا يضم بيانات استجاباتها.",
+      "benefit": "إتاحة موارد خارجية لمن يملك وصول الخدمة دون جعلها شرطًا لتشغيل المصحف المحلي.",
+      "scope": [
+        "عقد اتصال بخادم التطبيق وتوكن قصير العمر؛ لا client_secret داخل Flutter أو المثال أو Git.",
+        "اختيار endpoints المدعومة وسياسة cache/Content Sync بحسب نوع المورد وشروط الخدمة الحالية."
+      ],
+      "acceptance": [
+        "المصحف المحلي يعمل دون حساب QF، وتختبر حالات token expired وrate limit وانقطاع الخادم.",
+        "لا إعادة توزيع raw responses أو قاعدة prepackaged كأصول pub دون حق مستقل؛ الشروط تراجع وقت التنفيذ.",
+        "المحتوى المتاح للمزامنة يستخدم Content Sync ويُحدث عند الاتصال وفق شروطه؛ لا افتراض أن App State المعلّم pre-live متاح للإنتاج."
+      ],
+      "dependencies": [
+        "F20",
+        "F21",
+        "F48"
+      ],
+      "sources": [
+        "qf",
+        "qf_sync",
+        "qf_terms",
+        "qf_appstate"
+      ],
+      "research": true
+    },
+    {
+      "id": "F23",
+      "title": "بطاقة دراسة كلمة للمعنى والنقل الصوتي والنطق",
+      "area": "study",
+      "priority": "P2",
+      "effort": "L",
+      "layer": "optional word-study module",
+      "current": "يوجد معرّف كلمة فقط، دون بيانات معنى أو نقل صوتي أو نطق للكلمة.",
+      "benefit": "تعلم المفردات ونطقها من مصدر معروف بعد اختيار الكلمة.",
+      "scope": [
+        "WordStudyProvider: معنى بلغة مختارة وtransliteration ونطق ومصدر وإصدار، مع بطاقة قابلة للبناء.",
+        "تمييز الكلمة المعروضة عن مقاطعها الصرفية وعن صوت الآية الكامل، ودعم unavailable لكل حقل."
+      ],
+      "acceptance": [
+        "لا يُولَّد معنى أو نطق على أنه نص موثوق دون مصدر، ولا يُستنتج ترتيب الكلمة من مسافات glyphs.",
+        "اختبارات اللغة وغياب الصوت والتحول السريع بين الكلمات.",
+        "دعم الرواية معلن بحسب dataset، مع fallback للآية فقط إذا لم يتوفر تفاعل كلمات موثوق."
+      ],
+      "dependencies": [
+        "F14",
+        "F20"
+      ],
+      "sources": [
+        "library",
+        "qul"
+      ],
+      "research": false
+    },
+    {
+      "id": "F24",
+      "title": "إضافة دراسة الجذور والصيغ والصرف والإعراب والبحث بها",
+      "area": "study",
+      "priority": "P3",
+      "effort": "L",
+      "layer": "optional linguistic dataset",
+      "current": "لا توجد بيانات لغوية أو بحث جذور أو إعراب في الباكج.",
+      "benefit": "أدوات دراسة متقدمة للطلاب والباحثين دون دمجها في محرك العرض الأساسي.",
+      "scope": [
+        "provider للجذر وlemma والمقاطع الصرفية والإعراب مع نسبة كل تحليل لمصدره.",
+        "بحث مطابق للحقول اللغوية وبطاقة شرح، يبدأ بطبعة موثقة واحدة ويعلن تغطيته."
+      ],
+      "acceptance": [
+        "البيانات المرخصة والمطابقة شرط قبل الشحن؛ يمكن البدء بمصدر يحقنه التطبيق.",
+        "لا يعد المقطع الصرفي كلمة مرئية مستقلة، ولا ينقل تحليل حفص تلقائيًا إلى ورش.",
+        "اختبارات نتائج معروفة ومعلومات ناقصة واختلاف segmentation، مع توثيق المصدر لا تقديم استنتاجات لغوية مولدة."
+      ],
+      "dependencies": [
+        "F14",
+        "F19"
+      ],
+      "sources": [
+        "corpus",
+        "corpus_download",
+        "library_changes"
+      ],
+      "research": true
+    },
+    {
+      "id": "F25",
+      "title": "فهرس موضوعي تعليمي بمواضع ومصادر معتمدة",
+      "area": "study",
+      "priority": "P3",
+      "effort": "L",
+      "layer": "optional curated study pack",
+      "current": "لا يوجد فهرس موضوعات أو مجموعات تعليمية جاهزة.",
+      "benefit": "إتاحة استكشاف موضوعات مثل القصص والأخلاق والعبادات مع الحفاظ على سياق الآيات.",
+      "scope": [
+        "TopicProvider بعلاقات موضوع/نطاق ومصدر مراجعة ولغة وإصدار، وشاشة استعراض قابلة للتخصيص.",
+        "فصل التجميع التحريري عن النص القرآني؛ لا يشترط بحثًا توليديًا أو خدمة ذكاء اصطناعي."
+      ],
+      "acceptance": [
+        "كل موضع يحمل مرجعه وسياقه ومصدر إدراجه، وعدم تحويل الوسم إلى تفسير قطعي.",
+        "المجموعات لا تغير النص ولا تخلط ترقيم الروايات؛ العرض يتيح فتح السياق الكامل.",
+        "حزمة أولية محدودة ومراجعة بشرية قبل توسيعها؛ لا وعد بقائمة شاملة بلا مصدر."
+      ],
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "sources": [
+        "local"
+      ],
+      "research": true
+    },
+    {
+      "id": "F26",
+      "title": "مشغل تلاوة اختياري بواجهة محايدة ومحول just_audio",
+      "area": "audio",
+      "priority": "P1",
+      "effort": "L",
+      "layer": "optional playback adapter",
+      "current": "Mp3QuranApi وEveryAyahProvider يعيدان قوائم وروابط ومقاطع، ولا يشغّلان الصوت.",
+      "benefit": "تشغيل فعلي يستطيع التطبيق استبدال محركه دون إعادة بناء منطق القرآن.",
+      "scope": [
+        "PlaybackController للحالة والqueue وplay/pause/seek/stop والأخطاء والتحميل مع adapter لـ just_audio.",
+        "استهلاك المقاطع start/end الحالية بترتيبها، وإعلان ملكية المشغل وdispose."
+      ],
+      "acceptance": [
+        "اختبارات fake player لانتقالات الحالة وتغيير القارئ والإيقاف أثناء التحميل ونهاية المقطع.",
+        "مثال يعمل بروابط المزودات الحالية دون تنزيل ضمني أو تعطيل حواجز الترقيم.",
+        "مستخدم العرض لا يحتاج plugins أو صلاحيات صوت؛ دعم المنصات موثق بدل افتراض التساوي بينها."
+      ],
+      "dependencies": [
+        "F01",
+        "F03"
+      ],
+      "sources": [
+        "just_audio",
+        "library"
+      ],
+      "research": false
+    },
+    {
+      "id": "F27",
+      "title": "تشغيل التلاوة بالخلفية والتحكم من النظام والسماعات",
+      "area": "audio",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "optional audio_service adapter",
+      "current": "لا يوجد background service أو تحكم شاشة قفل في الباكج.",
+      "benefit": "متابعة التلاوة عند إغلاق الشاشة وإيقافها والتنقل فيها من أدوات النظام.",
+      "scope": [
+        "adapter لـ audio_service مع metadata للسورة والآية والقارئ وحالة التشغيل.",
+        "توثيق إعدادات Android/iOS والإشعارات والأزرار والسماعات حسب المنصة؛ Auto/CarPlay قدرات اختيارية لا وعد شامل."
+      ],
+      "acceptance": [
+        "اختبار foreground/background وقفل الشاشة وأزرار السماعة وتبديل المسار الصوتي على أجهزة فعلية.",
+        "حالة المشغل داخل التطبيق تطابق النظام؛ إيقاف الخدمة لا يترك تلاوة خفية.",
+        "الصلاحيات والإعدادات لا تفرض على مستهلكي core أو العرض فقط."
+      ],
+      "dependencies": [
+        "F26"
+      ],
+      "sources": [
+        "audio_service"
+      ],
+      "research": false
+    },
+    {
+      "id": "F28",
+      "title": "مكتبة تلاوات دون اتصال مع تنزيل السور والمقاطع واستئنافها",
+      "area": "audio",
+      "priority": "P2",
+      "effort": "L",
+      "layer": "optional audio storage adapter",
+      "current": "لا يوجد queue تنزيل أو مخزن تلاوات؛ cache التشغيل لا يمثل مكتبة تنزيل كاملة.",
+      "benefit": "اختيار قارئ وسور للاستخدام دون شبكة مع معرفة الحجم والمساحة والجاهزية.",
+      "scope": [
+        "إعادة استخدام مدير الموارد لملفات الصوت مع مفاتيح تشمل القارئ والتسجيل والرواية والجودة والإصدار.",
+        "تنزيل نطاقات ومجموعات وإيقاف واستئناف وحذف وتفضيل الملف المحلي الصالح."
+      ],
+      "acceptance": [
+        "ملفات جزئية أو تسجيل مختلف لا تستخدم بالخطأ؛ تقدم إجمالي ومساحة متاحة واختبارات امتلاء القرص.",
+        "تشغيل نطاق منزل في airplane mode مع كشف المقاطع غير المتوفرة.",
+        "السماح بالتنزيل وفق شروط المورد؛ لا اعتبار streaming cache التجريبي مدير تنزيل مكتملًا."
+      ],
+      "dependencies": [
+        "F04",
+        "F26"
+      ],
+      "sources": [
+        "just_audio",
+        "library"
+      ],
+      "research": false
+    },
+    {
+      "id": "F29",
+      "title": "توقيت آيات موثق ومزامنة التلاوة مع الصفحة مع مزود MP3Quran",
+      "area": "audio",
+      "priority": "P2",
+      "effort": "L",
+      "layer": "timing provider + alignment registry",
+      "current": "نماذج المقاطع وverified mapper موجودة، لكن لا يوجد provider توقيت أو تظليل متزامن جاهز.",
+      "benefit": "متابعة الآية الصحيحة والانتقال إليها في تسجيل سورة كامل دون تخمين بالمدة أو الرقم.",
+      "scope": [
+        "تقييم MP3Quran Timing API والتسجيلات التي تدعم التوقيت فعلًا، وإضافة registry يثبت recording/version/counting.",
+        "resolver من زمن التشغيل إلى آية أو جزء منها، مع متابعة الصفحة قابلة للإيقاف عند تدخل المستخدم."
+      ],
+      "acceptance": [
+        "اختبارات الصمت والبسملة وحدود seeking ومقطع متعدد لآية وحالات اختلاف عد ورش.",
+        "تسجيل بلا timing موثق يعلن عدم التوفر؛ matching clip counts لا يكفي لإلغاء الحارس.",
+        "الوقت بوحدة معلنة، ولا تستخدم بيانات قارئ أو نسخة تسجيل مع تسجيل آخر."
+      ],
+      "dependencies": [
+        "F26",
+        "F06",
+        "F09"
+      ],
+      "sources": [
+        "timing",
+        "everyayah",
+        "qf_audio"
+      ],
+      "research": false
+    },
+    {
+      "id": "F30",
+      "title": "صوت الكلمات وتزامن تظليلها بتوقيت موثق",
+      "area": "audio",
+      "priority": "P3",
+      "effort": "L",
+      "layer": "optional word-audio adapter",
+      "current": "لا يوجد صوت كلمات أو word timing أو تظليل متابع للكلمة.",
+      "benefit": "متابعة التلاوة كلمة بكلمة ونطق كلمة منفردة لأغراض التعلم.",
+      "scope": [
+        "عقد يميز word clip المستقل عن word segments داخل تسجيل الآية أو السورة.",
+        "ربط التوقيت بالكلمة والطبعة والتسجيل، مع fallback معلن للآية عند غياب مصدر مطابق."
+      ],
+      "acceptance": [
+        "لا توليد timing بنسبة طول النص أو إسناد صوت حفص لمرجع ورش تلقائيًا.",
+        "اختبارات حدود الكلمات والسكتات والseek وتغيير السرعة والتسجيل.",
+        "تمييز القدرة المتاحة: نطق منفرد أو مزامنة أو كلاهما؛ لا تشغيل موارد غير مثبتة الهوية."
+      ],
+      "dependencies": [
+        "F14",
+        "F26",
+        "F29"
+      ],
+      "sources": [
+        "library",
+        "qf_audio"
+      ],
+      "research": false
+    },
+    {
+      "id": "F31",
+      "title": "محرك تكرار للحفظ بآية ونطاق ووقفات للترديد",
+      "area": "audio",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "playback planning logic",
+      "current": "إخفاء الآيات موجود، لكن لا يوجد منطق جلسة تكرار أو A–B.",
+      "benefit": "حفظ ومراجعة آية أو مجموعة بعدد دورات وفاصل يختاره المستخدم.",
+      "scope": [
+        "خطة تكرار آية N مرات ونطاق M دورات ووقفات قبل الاستمرار، مع ترتيب واضح لتداخل التكرارات.",
+        "تغيير السرعة والتوقف والاستكمال وحالة جلسة قابلة للتسلسل؛ A–B الصوتي يعلن إن لم يطابق حدود آيات.",
+        "تكرار مقاطع آيات كاملة يعمل بالمقاطع الحالية؛ F29 مطلوب فقط لحدود داخل تسجيل سورة أو تكرار مبني على توقيت موثق."
+      ],
+      "acceptance": [
+        "اختبارات deterministic لترتيب المقاطع والحدود والإلغاء وتغيير القارئ أثناء الدورة.",
+        "لا تشغيل متداخل أو إعادة بدء غير مقصودة عند rebuild.",
+        "النطاق يعتمد على مراجع الرواية والتسجيل المتوافق، وليس أرقام حفص المفترضة."
+      ],
+      "dependencies": [
+        "F26"
+      ],
+      "sources": [
+        "ios",
+        "just_audio"
+      ],
+      "research": false,
+      "optional_dependencies": [
+        "F29"
+      ]
+    },
+    {
+      "id": "F32",
+      "title": "توسيع كتالوج القراء بسياسة cache وجودة وتوفر واضحة",
+      "area": "audio",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "audio providers",
+      "current": "مزود MP3Quran لديه فلاتر وحواجز وقائمة سور فعلية، وEveryAyah لديه سبعة قراء مدمجين.",
+      "benefit": "عرض قارئ وتسجيل وجودة متاحة فعلًا مع عمل مرن عند انقطاع الكتالوج.",
+      "scope": [
+        "بحث وفرز وفهرسة القارئ والرواية والطريق والجودة مع capabilities للمصدر ووقت آخر تحديث.",
+        "cache اختياري بعمر واضح وإعادة تحقق/backoff، وحقن كتالوج يملكه التطبيق دون تعديل core."
+      ],
+      "acceptance": [
+        "عدم افتراض اكتمال 114 سورة، وعدم تبديل رواية أو طريق صامتًا عند فشل المصدر.",
+        "اختبارات بيانات قديمة وHTTP 429/timeout وحذف تسجيل من الكتالوج.",
+        "جودة التسجيل معرّف مورد حقيقي؛ بناء URL لا يوصف بأنه إثبات صلاحية ملف الصوت."
+      ],
+      "dependencies": [],
+      "sources": [
+        "local",
+        "quran",
+        "timing"
+      ],
+      "research": false
+    },
+    {
+      "id": "F33",
+      "title": "سياسات مقاطعة الصوت والسرعة ومؤقت النوم واستئناف التشغيل",
+      "area": "audio",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "playback policy",
+      "current": "لا يوجد مشغل أو سياسة مكالمات وسماعات أو مؤقت توقف داخل الباكج.",
+      "benefit": "استماع متوقع عند المكالمات وتغيير السماعة ونهاية الورد والنوم دون تشغيل مفاجئ.",
+      "scope": [
+        "AudioPolicy يحدد duck/pause/resume عند المقاطعة والفصل، وسرعة تشغيل ومؤقت مدة أو نهاية نطاق.",
+        "حفظ هذه التفضيلات بواجهة اختيارية وتوضيح فرق قدرات كل منصة."
+      ],
+      "acceptance": [
+        "اختبارات clock مزيف للمؤقت والإلغاء وتداخل نهاية النطاق مع نهاية المدة.",
+        "تجربة مكالمة وفصل سماعة وخروج التطبيق على منصات الدعم.",
+        "لا استئناف تلقائي يخالف اختيار المستخدم، ولا تغير السرعة بيانات timing الأصلية."
+      ],
+      "dependencies": [
+        "F26"
+      ],
+      "sources": [
+        "just_audio",
+        "audio_service"
+      ],
+      "research": false
+    },
+    {
+      "id": "F34",
+      "title": "علامات مرجعية ومجموعات وملاحظات خاصة بالآيات والنطاقات",
+      "area": "hifz",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "user-state models + optional widgets",
+      "current": "لا توجد قاعدة علامات أو ملاحظات؛ المراجع فقط صالحة لاستعمال التطبيق في التخزين.",
+      "benefit": "حفظ مواضع الدراسة وتنظيمها بمجموعات وألوان وملاحظات دون فرض حساب أو قاعدة بيانات.",
+      "scope": [
+        "نماذج bookmark/collection/note مع repository interface وبناة قائمة وأفعال اختيارية.",
+        "ربط بالطبعة والنطاق والموضع بدل رقم صفحة معزول، مع سياسة تحديث/حذف واضحة.",
+        "سلوك العلامات والملاحظات ونماذجها هنا؛ آليات التخزين العامة والنسخ الاحتياطي والمزامنة تخص F41."
+      ],
+      "acceptance": [
+        "علامة حفص وورش بالرقم نفسه تبقى سجلين مختلفين، والآية الممتدة لا تولد علامتين تلقائيًا.",
+        "adapter المثال يحفظ بعد إعادة التشغيل ويدعم استيرادًا لا يمحو الملاحظات عند التعارض.",
+        "لا رفع ملاحظات المستخدم أو مشاركتها افتراضيًا."
+      ],
+      "dependencies": [
+        "F01",
+        "F41"
+      ],
+      "sources": [
+        "flutter_quran",
+        "android",
+        "library"
+      ],
+      "research": false
+    },
+    {
+      "id": "F35",
+      "title": "استعادة آخر موضع وسجل القراءة بصورة دقيقة قابلة للتخزين",
+      "area": "hifz",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "reading state",
+      "current": "initialPageNumber وcallbacks متاحة؛ لا يوجد مخزن أو نموذج سجل قراءة واستعادة كامل.",
+      "benefit": "العودة إلى الآية ونمط القراءة والطبعة بعد إغلاق التطبيق مع فصل التصفح عن الإنجاز.",
+      "scope": [
+        "ReadingPosition بالطبعة والمرجع ووضع العرض وموضع القائمة أو الصفحة، مع أحداث تقدم قابلة للحقن.",
+        "history اختياري وإعدادات resume وحفظ throttled وschema قابل للترحيل.",
+        "هذه القضية تملك سياسة الاستمرار والسجل الدائم؛ أوامر التنقل وحالة الشاشة المؤقتة تبقى في F09."
+      ],
+      "acceptance": [
+        "الاستعادة بعد process restart أو تغيير orientation لا تنقل إلى رواية أخرى.",
+        "التقليب السريع لا يحتسب تلقائيًا قراءة مكتملة، والتطبيق يقرر حدث الإنجاز.",
+        "اختبارات فقد مورد طبعة وتغير schema وتكرار أحداث الحفظ."
+      ],
+      "dependencies": [
+        "F09",
+        "F41"
+      ],
+      "sources": [
+        "flutter_quran",
+        "goals"
+      ],
+      "research": false
+    },
+    {
+      "id": "F36",
+      "title": "متحكم جلسة حفظ فوق إخفاء الآيات الحالي مع كشف تدريجي",
+      "area": "hifz",
+      "priority": "P2",
+      "effort": "L",
+      "layer": "optional memorization logic",
+      "current": "isVerseHidden وpage-aware callbacks وpageListenable موجودة محليًا؛ الجديد هو إدارة جلسة كاملة فوقها.",
+      "benefit": "تحديد محفوظ وتدرج كشف وانتقال وحفظ حالة دون إعادة كتابة منطق إخفاء الصفحة في كل تطبيق.",
+      "scope": [
+        "جلسة نطاق: hide/reveal-by-ayah وتلميحات وعدد محاولات ومصدر حالة واحد؛ كشف الكلمات عندما تتوفر F14 فقط.",
+        "دمج اختياري مع التكرار الصوتي وسجل تقييم ذاتي وحالة قابلة للاستعادة."
+      ],
+      "acceptance": [
+        "لا تكشف الآية عبر semantics أو صفحة مجاورة عند إخفائها؛ تدعم أجزاء الآية على الصفحات حسب سياسة الجلسة.",
+        "إعادة بناء الصفحة المستهدفة فقط باستعمال الآليات الحالية دون listeners يملكها الباكج خطأً.",
+        "اختبارات استئناف الجلسة وتغيير النطاق والتدخل اليدوي؛ لا ادعاء تقييم صحة التلاوة."
+      ],
+      "dependencies": [
+        "F13",
+        "F41"
+      ],
+      "sources": [
+        "local",
+        "ios"
+      ],
+      "research": false
+    },
+    {
+      "id": "F37",
+      "title": "مجدول مراجعة متباعدة وسجل أخطاء وتقييم ذاتي للحفظ",
+      "area": "hifz",
+      "priority": "P2",
+      "effort": "L",
+      "layer": "optional revision logic",
+      "current": "لا توجد جدولة مراجعات أو memory model أو سجل أخطاء؛ إخفاء الآيات متاح كآلية عرض.",
+      "benefit": "بناء مراجعة منظمة للمحفوظ حسب تقييم المستخدم بدل تكرار ثابت لكل السور.",
+      "scope": [
+        "خوارزمية موثقة وقابلة للاستبدال للeasy/hard/forgotten مع due dates ومراجعة نطاقات وسجل أخطاء.",
+        "clock/timezone قابلان للحقن وتعديل الجدول دون ضياع التاريخ."
+      ],
+      "acceptance": [
+        "اختبارات التأخر والتوقيت الصيفي وتغيير المنطقة الزمنية وتكرار التسجيل.",
+        "المراجع تشمل الطبعة؛ لا نقل مستوى الحفظ بين الروايات بمجرد تساوي الأرقام.",
+        "شرح أن الجدول أداة تنظيم تعتمد التقييم الذاتي، مع export/delete للبيانات."
+      ],
+      "dependencies": [
+        "F36",
+        "F41"
+      ],
+      "sources": [
+        "local"
+      ],
+      "research": false
+    },
+    {
+      "id": "F38",
+      "title": "خطط ختمة وورد يومي وأهداف وإحصاءات إنجاز صريحة",
+      "area": "hifz",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "optional goals logic",
+      "current": "لا توجد خطة ختمة أو أهداف يومية أو نظام إشعارات داخل الباكج.",
+      "benefit": "تنظيم القراءة بالصفحات أو الآيات أو الأجزاء مع خطط مرنة واحتساب واضح.",
+      "scope": [
+        "Plan engine بمدة أو هدف يومي وتوزيع نطاقات ومراعاة الموعد والمنطقة الزمنية والأيام الفائتة.",
+        "أحداث completion/streak/statistics وواجهة للتطبيق كي يربط التنبيه، دون notification plugin في core."
+      ],
+      "acceptance": [
+        "الإنجاز يؤكد بحدث واضح؛ فتح صفحة أو مرور scroll لا يثبت القراءة وحده.",
+        "اختبارات إعادة الجدولة وتداخل الخطط وحدود الأيام وعدم مضاعفة الإنجاز.",
+        "القياس مرتبط بالطبعة ولا ينقل تلقائيًا بين حفص وورش؛ استخدام الهدف دون حساب سحابي ممكن."
+      ],
+      "dependencies": [
+        "F02",
+        "F35",
+        "F41"
+      ],
+      "sources": [
+        "goals"
+      ],
+      "research": false
+    },
+    {
+      "id": "F39",
+      "title": "تسجيل تسميع محلي ومقارنته بالتلاوة دون تقييم آلي",
+      "area": "hifz",
+      "priority": "P3",
+      "effort": "L",
+      "layer": "optional recording adapter",
+      "current": "لا يوجد تسجيل ميكروفون أو حفظ تسجيلات للمستخدم.",
+      "benefit": "مراجعة ذاتية للاستماع إلى التسجيل ثم التلاوة المرجعية مع بقاء الصوت خاصًا.",
+      "scope": [
+        "adapter اختياري للتسجيل المحلي وقائمة محاولات مرتبطة بالنطاق وإعادة الاستماع المتتابع.",
+        "موافقة ميكروفون عند طلب الفعل وسياسة مدة احتفاظ ومساحة وحذف وتصدير بإجراء صريح."
+      ],
+      "acceptance": [
+        "رفض الإذن لا يعطل القراءة، ولا يبدأ تسجيل أو رفع إلى خادم في الخلفية.",
+        "اختبارات المقاطعة والملف غير المكتمل وحذف جميع المحاولات.",
+        "مقارنة الاستماع لا تُسمى تصحيحًا آليًا، ولا تفرض تبعيات التسجيل على core."
+      ],
+      "dependencies": [
+        "F26",
+        "F41",
+        "F48"
+      ],
+      "sources": [
+        "local"
+      ],
+      "research": false
+    },
+    {
+      "id": "F40",
+      "title": "بحث محول تسميع آلي اختياري بمعايير دقة وخصوصية واضحة",
+      "area": "hifz",
+      "priority": "P3",
+      "effort": "XL",
+      "layer": "experimental recognition adapter",
+      "current": "لا يوجد تعرف صوتي أو تصحيح تلاوة؛ هذا بحث مستقل عن إخفاء الآيات أو تقييم المستخدم لنفسه.",
+      "benefit": "استكشاف متابعة موضع التلاوة ومساعدة المتعلم إذا أثبتت التجربة جدواها.",
+      "scope": [
+        "اختيار نموذج ومصدر تدريب وترخيص، وRecitationRecognitionProvider قابل للاستبدال يعمل محليًا أو بخادم يختاره التطبيق.",
+        "benchmark منفصل للرواية والعمر والضوضاء والأجهزة مع confidence وunknown ومراجعة مختصة."
+      ],
+      "acceptance": [
+        "إصدار تقرير نتائج وأخطاء قبل أي ادعاء دقة؛ لا تقديم الناتج حكمًا يقينيًا على صحة القرآن أو التجويد.",
+        "موافقة تسجيل وإرسال منفصلة وحذف التسجيلات، وعدم تدريب نموذج على صوت المستخدم افتراضيًا.",
+        "حجم النموذج ومتطلبات الجهاز والمنصات معلنة؛ فشل المحرك لا يوقف المصحف ولا يضاف إلى core."
+      ],
+      "dependencies": [
+        "F36",
+        "F39",
+        "F48"
+      ],
+      "sources": [
+        "library"
+      ],
+      "research": true
+    },
+    {
+      "id": "F41",
+      "title": "عقود تخزين محلي ونسخ احتياطي واستيراد ومزامنة اختيارية",
+      "area": "hifz",
+      "priority": "P2",
+      "effort": "L",
+      "layer": "optional storage adapters",
+      "current": "لا يوجد مخزن حالة مستخدم أو format backup أو ربط سحابي في الباكج.",
+      "benefit": "تمكين العلامات والخطط والجلسات دون ربط التطبيقات بقاعدة بيانات أو خدمة واحدة.",
+      "scope": [
+        "repositories خفيفة وin-memory reference adapter ومثال دائم، مع JSON schema versioned وmigrations.",
+        "export/import ودمج تعارضات وواجهة sync اختيارية لا backend مدمجًا؛ التشفير اختيار adapter موثق.",
+        "لا يعيد هذا العمل تعريف سلوك العلامات أو الخطط؛ يقدم آلية تخزين وترحيل مشتركة للنماذج التي تملكها قضاياها."
+      ],
+      "acceptance": [
+        "round-trip لبيانات العلامات والخطط والمراجع دون فقد، مع رفض ملف غير صالح أو إصدار غير مدعوم.",
+        "التعارض لا يمحو الأحدث أو ينقل مراجع طبعة أخرى بصمت؛ اختبارات migration وتكرار الاستيراد.",
+        "المحلي يعمل دون حساب؛ الحذف والتصدير تحت تحكم المستخدم، ولا افتراض جاهزية QF App State للإنتاج."
+      ],
+      "dependencies": [
+        "F01",
+        "F48"
+      ],
+      "sources": [
+        "android",
+        "qf_appstate"
+      ],
+      "research": false
+    },
+    {
+      "id": "F42",
+      "title": "خرائط مقاطع موثقة بين الروايات مع عرض مقارن آمن",
+      "area": "core",
+      "priority": "P3",
+      "effort": "L",
+      "layer": "optional alignment dataset",
+      "current": "المراجع تمنع خلط الروايات لكن لا توجد خريطة مقابلة بين حدود آيات حفص وورش.",
+      "benefit": "الانتقال والمقارنة بين المقاطع وما يرتبط بها من دراسة وصوت عندما تختلف حدود العد.",
+      "scope": [
+        "PassageAlignment يدعم one-to-many وmany-to-one ومقاطع جزئية وunknown مع مصدر مراجعة مستقل.",
+        "واجهة مقارنة اختيارية تسمي الرواية والطبعة ولا تتظاهر بأن ترتيب الكلمات أو رقم الآية متطابقان."
+      ],
+      "acceptance": [
+        "اختبارات مواضع اختلاف العد ببيانات مراجعة، ولا fallback بتساوي الرقم.",
+        "الانتقال غير المعروف يبقى unavailable بدل فتح موضع محتمل.",
+        "العرض المقارن لا يغيّر أي نص أصلي، ولا يعد إثباتًا لكل فروق القراءات دون corpus مختص."
+      ],
+      "dependencies": [
+        "F01",
+        "F06"
+      ],
+      "sources": [
+        "local",
+        "words"
+      ],
+      "research": true
+    },
+    {
+      "id": "F43",
+      "title": "حزمة قياس أداء لحجم التوزيع وفتح الصفحات والسلاسة والذاكرة",
+      "area": "quality",
+      "priority": "P1",
+      "effort": "M",
+      "layer": "benchmark tooling",
+      "current": "توثيق الأداء يذكر ما يجب قياسه، لكن لا توجد حزمة قياس قابلة للتكرار للأجهزة والسيناريوهات.",
+      "benefit": "اختيار التحسينات بناءً على أرقام قبل إضافة caches أو prefetch أو أصول كبيرة.",
+      "scope": [
+        "سيناريو أول فتح والتنقل العادي والسريع وطويل المدى وحفص/ورش cold/warm/offline.",
+        "تسجيل حجم archive/app والذاكرة وframe timing وزمن الصفحة والشبكة مع الجهاز وFlutter وprofile/release mode."
+      ],
+      "acceptance": [
+        "baseline منشور وخطوات إعادة القياس وملفات نتائج قابلة للمقارنة.",
+        "budgets تستخلص من القياس وتوثق، لا أرقام تفوق المنافسين بلا تجربة متكافئة.",
+        "فصل نتائج emulator والأجهزة الحقيقية، وقياس أثر وحدات الصوت والموارد الاختيارية مستقلًا."
+      ],
+      "dependencies": [],
+      "sources": [
+        "local",
+        "plus"
+      ],
+      "research": false
+    },
+    {
+      "id": "F44",
+      "title": "CI متعدد المنصات وبوابات جودة النص والنشر والتحقق من الأرشيف",
+      "area": "quality",
+      "priority": "P1",
+      "effort": "L",
+      "layer": "automation + integration tests",
+      "current": "الاختبارات والتحليل موجودان محليًا؛ لا يوجد مجلد .github/workflows في النسخة الحالية.",
+      "benefit": "منع تراجع النص والعرض والتوافق قبل إتاحة كل إصدار جديد للمستخدمين.",
+      "scope": [
+        "GitHub Actions للتحليل واختبارات الوحدة والwidgets والمثال وpub dry-run وأدنى Flutter وآخر stable مناسب.",
+        "goldens ممثلة، تحقق import حتمي وmanifest hashes، وبناء smoke للمنصات المعلنة وجدول للأجهزة التي جربت فعليًا."
+      ],
+      "acceptance": [
+        "PR يفسد manifest أو يغير generated corpus دون تحديث موثق يفشل بوضوح.",
+        "فحص hosted-package smoke مستقل عن path dependency، مع مثال للمستخدم والتحقق من archive بعد إصدار معتمد.",
+        "التنفيذ يبدأ بفحوص آمنة؛ نشر pub الفعلي اختياري بإعداد repository/tag موثق، دون أسرار طويلة العمر في Git."
+      ],
+      "dependencies": [
+        "F06"
+      ],
+      "sources": [
+        "publishing",
+        "a11y"
+      ],
+      "research": false
+    },
+    {
+      "id": "F45",
+      "title": "تطبيق مرجعي ووصفات تكامل منفصلة للقراءة والدراسة والحفظ",
+      "area": "quality",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "examples + documentation",
+      "current": "يوجد example ومراجع API؛ لا توجد أمثلة مستقلة لكل مسار مستقبلي أو recipe متكامل متعدد الوحدات.",
+      "benefit": "تقليل زمن دمج الباكج وإظهار ما يقدم core وما يضيفه كل adapter بصورة قابلة للتجربة.",
+      "scope": [
+        "أمثلة صغيرة: حفص فقط، ورش offline، بحث، كلمة، دراسة، صوت، جلسة حفظ، وإتاحة؛ تضاف عند توفر الميزة.",
+        "تطبيق مرجعي اختياري يجمع الوحدات مع recipes لحالة التطبيق المفضلة دون فرض GetX أو Riverpod أو Bloc."
+      ],
+      "acceptance": [
+        "كل مثال يحدد الإصدار والمنصات والأصول المطلوبة ويعمل من README نظيف.",
+        "توثيق boundary بين package API وexample UI وbackend التطبيق.",
+        "وصفة قابلة للتوسعة لحلقة/معلم عبر بيانات التطبيق الخاصة دون حسابات أو مراسلة مدمجة في core."
+      ],
+      "dependencies": [
+        "F09",
+        "F46"
+      ],
+      "sources": [
+        "library",
+        "quran_flutter"
+      ],
+      "research": false
+    },
+    {
+      "id": "F46",
+      "title": "تثبيت عقد API والأخطاء وcapabilities ودليل التوافق",
+      "area": "quality",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "public API + documentation",
+      "current": "توجد أخطاء خاصة بالصوت وواجهات typed لبعض الموارد، مع واجهات قديمة Map وأسماء غير موحدة.",
+      "benefit": "معرفة كيفية التعامل مع unavailable وnetwork وinvalid reference دون تحليل نص exception.",
+      "scope": [
+        "تصنيف أخطاء typed وسلوك retry وcapabilities وآلية deprecation للواجهات القديمة.",
+        "API compatibility checks وأمثلة إصدار وترحيل وتحديد ownership للعقود والمتحكمات."
+      ],
+      "acceptance": [
+        "لا يظهر stack trace أو exception خام كرسالة مستخدم افتراضية.",
+        "أمثلة قديمة مختارة تبقى صالحة أو يصدر دليل migration مع تغيير version مناسب.",
+        "اختبارات release-mode validation وsource-not-supported وmapping-required وresource-corrupt."
+      ],
+      "dependencies": [
+        "F01"
+      ],
+      "sources": [
+        "local"
+      ],
+      "research": false
+    },
+    {
+      "id": "F47",
+      "title": "تشخيص اختياري وتقرير مشكلة بمعلومات المصدر والصفحة دون بيانات خاصة",
+      "area": "quality",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "diagnostics hooks",
+      "current": "توجد وسائل تواصل ووثائق تحقق؛ لا يوجد report builder أو أحداث تشخيص موحدة للمطور.",
+      "benefit": "تسهيل إعادة إنتاج خطأ في صفحة أو صوت مع معرفة النسخة والرواية والجهاز والمصدر.",
+      "scope": [
+        "أحداث محلية قابلة للحقن للتحميل والcache والtiming وحالات الخطأ، مع report formatter.",
+        "زر مثال يجهز GitHub issue draft بالنسخة والمرجع والموارد وخطوات reproduction دون إرسال تلقائي."
+      ],
+      "acceptance": [
+        "التقرير يستبعد ملاحظات المستخدم والتسجيلات والتوكنات ومحتوى سجله الخاص افتراضيًا.",
+        "اختبارات redaction وغياب الشبكة وعطل مورد وبصمة غير مطابقة.",
+        "مستخدم التطبيق يراجع ما سيشاركه؛ لا telemetry إجبارية أو إنشاء issues تلقائي بالنيابة عنه."
+      ],
+      "dependencies": [
+        "F46",
+        "F48"
+      ],
+      "sources": [
+        "local"
+      ],
+      "research": false
+    },
+    {
+      "id": "F48",
+      "title": "وضع محلي واضح وسياسة شبكة وصلاحيات اختيارية لكل ميزة",
+      "area": "quality",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "integration policy",
+      "current": "بعض صور ورش ومزودات الصوت تحتاج الشبكة، ولا يوجد policy عام يتحكم في الوحدات المستقبلية.",
+      "benefit": "تمكين التطبيق من تعطيل كل الاتصالات أو الإذن بميزات محددة دون مفاجآت.",
+      "scope": [
+        "NetworkPolicy للموارد والمزودات مع وضع no-network وحالة قدرة واضحة، وحصر طلب الميكروفون بالخيار الذي يحتاجه.",
+        "بيان حركة البيانات والتخزين والحذف لكل adapter دون analytics افتراضية؛ الأسرار تبقى بخادم التطبيق."
+      ],
+      "acceptance": [
+        "اختبار لا توجد طلبات HTTP في الوضع المحلي، مع بدائل للمورد غير المتوفر.",
+        "رفض الصلاحية أو تعطيل adapter لا يكسر عرض النص المحلي.",
+        "لا ترسل تسجيلات أو ملاحظات أو معرفات مستخدم دون إجراء وموافقة واضحين؛ تكامل QF يحترم حدوده الموثقة."
+      ],
+      "dependencies": [],
+      "sources": [
+        "local",
+        "qf"
+      ],
+      "research": false
+    },
+    {
+      "id": "F49",
+      "title": "دراسة المتشابهات اللفظية ومقارنة مواضعها للحفظ",
+      "area": "study",
+      "priority": "P3",
+      "effort": "L",
+      "layer": "optional curated revision pack",
+      "current": "لا يوجد فهرس متشابهات أو مقارنة سياقات أو تدريب خاص بها.",
+      "benefit": "مساعدة الحافظ على تمييز مواضع متقاربة مع مراجعة سياقها بدل تخمين التشابه.",
+      "scope": [
+        "dataset مجموعات مواضع مع مصدر ومراجعة، وعرض متجاور يبرز فروقًا معتمدة دون تعديل النص.",
+        "تمارين ذاتية اختيارية مرتبطة بسجل المراجعة؛ البحث الآلي يمكنه اقتراح مواضع للمراجعين فقط."
+      ],
+      "acceptance": [
+        "كل مجموعة منسوبة لمصدر، ومراجع الرواية محفوظة مع فتح السياق الكامل.",
+        "الفروق تستند إلى النص الأصلي وحدوده الصحيحة، ولا حذف للحركات أو العلامات في العرض الأصلي.",
+        "لا وصف كل تشابه نصي بأنه حكم تفسيري أو مجموعة معتمدة؛ تبدأ التغطية بنطاق مراجَع محدود."
+      ],
+      "dependencies": [
+        "F06",
+        "F13"
+      ],
+      "sources": [
+        "local"
+      ],
+      "research": true,
+      "optional_dependencies": [
+        "F37"
+      ]
+    },
+    {
+      "id": "F50",
+      "title": "محول QuranEnc للترجمات والحواشي وحزم موارد اختيارية",
+      "area": "study",
+      "priority": "P2",
+      "effort": "M",
+      "layer": "optional resource adapter",
+      "current": "لا يوجد مزود ترجمة جاهز، وQuranEnc مصدر خارجي محتمل لا اعتماد حالي.",
+      "benefit": "تقديم تنفيذ عملي أول لعقد الترجمة بمصدر معروف وإصدار وحواشٍ.",
+      "scope": [
+        "تقييم endpoints الرسمية وجلب فهرس الموارد والآيات والحواشي مع language/translator/version.",
+        "تنزيل اختياري أو pack منفصل فقط وفق شروط كل مورد، ومراجعة التحديثات وحفظ النسبة للمصدر."
+      ],
+      "acceptance": [
+        "اختبارات fixtures مسموحة أو مصطنعة لفهرس المصدر والحواشي والأخطاء دون نسخ قاعدة كاملة إلى الاختبارات.",
+        "إظهار المرجع واللغة والمترجم والنسخة، وعدم ربط بيانات عدّ بآخر تلقائيًا.",
+        "توثيق شروط المورد وتاريخ التحقق والتغطية، وعدم جعل QuranEnc مطلوبًا للعرض المحلي."
+      ],
+      "dependencies": [
+        "F20"
+      ],
+      "sources": [
+        "quranenc"
+      ],
+      "research": false,
+      "optional_dependencies": [
+        "F04"
+      ]
+    }
+  ],
+  "creation_order": [
+    "F06",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F43",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F13",
+    "F12",
+    "F14",
+    "F15",
+    "F16",
+    "F46",
+    "F17",
+    "F18",
+    "F20",
+    "F19",
+    "F21",
+    "F48",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F41",
+    "F34",
+    "F35",
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F42",
+    "F44",
+    "F45",
+    "F47",
+    "F49",
+    "F50"
+  ]
+}

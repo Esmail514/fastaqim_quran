@@ -1,3 +1,33 @@
+## 0.2.0 — 2026-12-10
+
+- Add opt-in two-page spreads and preserve the printed page when changing
+  layouts, including transitions from an external to an internal controller.
+- Add `QuranReadingZoom` for animated Hafs word reflow without changing source
+  glyphs, and live page-position listenables that avoid rebuilding retained text.
+- Add Hafs word visibility/color callbacks, active-word tracking and full painted
+  word bounds, including attached QCF signs and ligature continuations.
+- Add `fitPageWidth` for full-width fixed Warsh artwork with vertical scrolling
+  in short viewports, preserving ayah hit targets and bounded loading placeholders.
+- Expose bounded height-fit margins/spacing limits. Change the default
+  `QcfThemeData.verseHeight` from `2.2` to `1.85`; set `verseHeight: 2.2` explicitly
+  to retain the previous spacing.
+- Add optional Warsh printed line boundaries, active-ayah bounds and explicit
+  geometry/artwork cache cleanup. Keep original Quran source/font bytes intact.
+- Refresh the three decorative frame/page-number PNGs and add regression tests
+  for word geometry, page retention, page layouts and printed line metadata.
+
+
+- Fix Hafs page highlight precedence: an explicit page callback overrides the
+  theme callback, including when it returns no highlight.
+- Load Warsh's hidden-ayah marker layer only when at least one ayah is hidden.
+  Hide marker loading/errors in normal reading and reuse the cached layer
+  when switching between reading and self-recitation.
+
+- Add optional page-aware visibility and tap callbacks to `PageviewQuran`,
+  with caller-owned page listenables for updating one retained page at a time.
+  Keep legacy callbacks available and support independent visibility for
+  continued ayah fragments on different printed pages.
+
 ## 0.1.0 — Fastaqim Quran
 
 - Rename the package from `mushaf_riwayat` to `fastaqim_quran`, the public entry

@@ -78,7 +78,7 @@ class QcfThemeData {
 
   /// Height multiplier for verse text lines.
   /// Lower values = tighter line spacing, higher values = looser spacing.
-  /// Default: `2.2`
+  /// Default: `1.85`
   final double verseHeight;
 
   /// Height multiplier for verse number symbols.
@@ -178,7 +178,7 @@ class QcfThemeData {
     // Spacing & Layout
     this.horizontalPadding = 12.0,
     this.verticalPadding = 12.0,
-    this.verseHeight = 2.2,
+    this.verseHeight = 1.85,
     this.verseNumberHeight = 1.35,
     this.letterSpacing = 0.0,
     this.wordSpacing = 0.0,

@@ -31,3 +31,8 @@ python tool/build_docs.py
 
 افتح `doc/generated/index.html`. المخرجات المولدة محلية وقابلة لإعادة
 الإنشاء؛ ملفات Markdown ومصدر Dart هي التوثيق المحفوظ في Git.
+
+## Release 0.2.0
+
+See [release review](RELEASE_0_2_0.md), [migration](MIGRATION.md) and
+[publication history](PUBLISHED_RELEASE.md).

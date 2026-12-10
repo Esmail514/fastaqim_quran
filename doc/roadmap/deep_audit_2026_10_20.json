@@ -1,0 +1,587 @@
+{
+  "date": "2026-10-20",
+  "repository": "Esmail514/fastaqim_quran",
+  "index": {
+    "number": 67,
+    "url": "https://github.com/Esmail514/fastaqim_quran/issues/67",
+    "reused": true,
+    "bodySha256": "ef387dcfa2f05f827bb14c9f31b3e219156d0d8b950436be85a4269d6ed81f18"
+  },
+  "findings": [
+    {
+      "id": "A01",
+      "title": "نطاقا الجزأين 10 و11 يكرران عضوية الآية 9:92",
+      "priority": "P2",
+      "area": "core",
+      "kind": "content-integrity",
+      "location": "lib/src/data/juzs.dart:77,84",
+      "observed": "الآية 9:92 تنتمي إلى النطاقين 10 و11 في جدول juz العام. دالة getJuzNumber تعيد أول تطابق (10)؛ مقارنة نتائجها لكل الآيات الـ6236 بحدود Tanzil المستقلة نجحت بلا اختلاف.",
+      "impact": "قارئ أو خطة ختمة تستهلك النطاقات المصدرة مباشرة قد يكرر 9:92 رغم صحة نتيجة helper.",
+      "cause": "نهاية نطاق الجزء10 وبداية11 كلتاهما9:92، بينما حد الجزء11 في المصدر المستقل9:93.",
+      "acceptance": [
+        "كل آية صالحة تنتمي إلى جزء واحد بالضبط، دون فجوات أو تداخل.",
+        "بدء نطاق الجزء11 من9:93 وفق المصدر المعلن، مع اختبارات حدود جميع الأجزاء.",
+        "إبقاء helper المتوافق مع المصدر والنص القرآني دون تغيير."
+      ],
+      "group": "data",
+      "test_names": [
+        "every Hafs ayah belongs to exactly one exported juz range"
+      ],
+      "related": [
+        4
+      ],
+      "note": "صُحح استنتاج سابق أثناء التدقيق: حقل jozz في مصدر صفحات حفص لا يصلح معيارًا مطلقًا لحدود الآيات. لم تثبت أخطاء lookup. المصدر: https://tanzil.net/res/text/metadata/quran-data.xml، SHA-256 8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a. يبدأ الجزء4 عند3:93 و11 عند9:93 في هذا التقسيم؛ لا تغيير للنص أو تقسيم الروايات.",
+      "issue": {
+        "number": 53,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/53",
+        "reused": true,
+        "bodySha256": "ff01af79738e207adb793c68db594d38ddc0f338cf9cd53a9fbfc190af50f80e"
+      }
+    },
+    {
+      "id": "A02",
+      "title": "التطبيع الموصى به قبل البحث يخفي نتائج كلمات عربية صحيحة",
+      "priority": "P2",
+      "area": "study",
+      "kind": "bug",
+      "location": "lib/src/data/fastaqim_quran.dart:270–307,315,392–398",
+      "observed": "searchWords('الرحيم') يجد 34 نتيجة؛ normalise('الرحيم') يعيد 'الرحىم' ثم searchWords يعطي صفرًا. كذلك 'الرحمة' لها 6 نتائج قبل التطبيع وصفر بعده.",
+      "impact": "التطبيق الذي يتبع توثيق normalise قبل البحث يعرض نتيجة فارغة لكلمات موجودة.",
+      "cause": "التطبيع يغير الياء والتاء المربوطة، بينما المقارنة تتم على نص corpus لم يطبق عليه التحويل نفسه.",
+      "acceptance": [
+        "تحديد سياسة تطبيع صريحة وتطبيقها تماثليًا على نسخة البحث المشتقة والاستعلام.",
+        "اختبارات الرحيم والرحمة والتشكيل والهمزات والاستعلام الخام والمطبع.",
+        "الحفاظ على نص العرض الأصلي ومراجع النتائج؛ هذه إصلاح للدالة الحالية ولا يتطلب بحث ورش الجديد."
+      ],
+      "group": "data",
+      "test_names": [
+        "documented normalise before search preserves known Arabic matches"
+      ],
+      "related": [
+        21
+      ],
+      "note": "",
+      "issue": {
+        "number": 52,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/52",
+        "reused": true,
+        "bodySha256": "5b049cc63b7bce4d4f56ae5af91f33391321fae42e7fe8036ebda8ab84a3fd64"
+      }
+    },
+    {
+      "id": "A03",
+      "title": "إعادة محاولة صورة ورش لا تعيد الطلب بعد فشل SVG وتطلق خطأ غير معالج",
+      "priority": "P2",
+      "area": "reader",
+      "kind": "reliability",
+      "location": "lib/src/warsh/warsh_page.dart:98–113,211; flutter_svg 2.3.0 lib/src/cache.dart:81–96",
+      "observed": "في الصفحة الافتراضية 6: استجابة 503 غير SVG تظهر زر المحاولة. بعد عودة الخادم بصورة SVG سليمة والضغط على الزر، يظل requests=1 وتبقى الصفحة فاشلة، مع StateError التقطه runZonedGuarded.",
+      "impact": "انقطاع عابر قد يمنع فتح الصفحة مجددًا في الجلسة، رغم وجود زر إعادة محاولة.",
+      "cause": "future الفاشل يبقى في _pending داخل كاش flutter_svg مع then بلا error handler. catch في WarshPage لا يزيله؛ clear/evict للكاش العام لا يمسح _pending. محمل العلامات يستخدم مسارًا يتفادى المشكلة بالفعل.",
+      "acceptance": [
+        "الفشل ثم التعافي يسبب طلبًا جديدًا وتنجح الصفحة دون إعادة تشغيل التطبيق.",
+        "صفر أخطاء zone غير معالجة بعد فشل نقل أو parsing.",
+        "عدم إدخال فشل في كاش قابل لإعادة الاستخدام؛ اختبار المصدر نفسه لا URI عشوائي لتجاوز العيب."
+      ],
+      "group": "svg",
+      "test_names": [
+        "audit: failed page SVG is cached forever and retry performs no fetch"
+      ],
+      "related": [
+        9
+      ],
+      "note": "هذا عيب تعافٍ مثبت، وليس ادعاء ثغرة اختراق. يجب مراجعة سلوك الاعتمادية المحلولة أو تفادي الكاش المعطوب في محمل الباكج.",
+      "issue": {
+        "number": 60,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/60",
+        "reused": true,
+        "bodySha256": "978afa6cb9b4dc95df48520c90ade74498d33ca8ab23e866c7af40d30636d442"
+      }
+    },
+    {
+      "id": "A04",
+      "title": "محمل ورش الافتراضي يعرض SVG مخالفًا للمصحف حتى مع HTTP 404",
+      "priority": "P2",
+      "area": "reader",
+      "kind": "security-hardening",
+      "location": "lib/src/warsh/warsh_page.dart:97–102; lib/src/warsh/warsh_mushaf.dart:109–139,351–358",
+      "observed": "الصفحة 4 بالرابط الافتراضي المثبت في manifest قبلت HTTP404 بجسم SVG صالح يحتوي مربعًا أحمر فقط وviewBox مختلفًا. انتقلت الواجهة إلى ready وأتاحت هندسة نقر الآيات دون تحقق من svgSha256 المعلوم.",
+      "impact": "استجابة غير متوقعة يمكن أن تعرض رسمًا غير قرآني فوق مناطق نقر قرآنية، بدل رفض المورد المخالف.",
+      "cause": "SvgNetworkLoader يفك body مباشرة، ولا يحتفظ نموذج الصفحة بالبصمة والحجم المتوقعين للتحقق منهما قبل decode/cache.",
+      "acceptance": [
+        "رفض status غير ناجح حتى لو كان الجسم SVG صالحًا.",
+        "التحقق من البصمة المعلومة والحدود/الطبعة قبل تفعيل الرسم وهندسة النقر، مع حد bytes مناسب.",
+        "اختبارات digest خاطئ وHTTP error SVG وviewBox غير مطابق ومورد أصلي صحيح."
+      ],
+      "group": "svg",
+      "test_names": [
+        "audit: default page 4 accepts mismatching SVG on HTTP 404"
+      ],
+      "related": [
+        6
+      ],
+      "note": "الشرط هو خلل أو استجابة غير متوقعة من المصدر/المسار الشبكي أو اختراق upstream. الروابط الافتراضية ثابتة وHTTPS ومثبتة بcommit؛ لم يثبت حقن يملكه مستخدم عادي. تصنيف P2 هنا أولوية معالجة سلامة المحتوى، لا درجة CVSS.",
+      "issue": {
+        "number": 61,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/61",
+        "reused": true,
+        "bodySha256": "5dcc7053dbf8cea86599f9eacdbdbae6827dc0a1ad9ac3ba83856841014aeab3"
+      }
+    },
+    {
+      "id": "A05",
+      "title": "طلب SVG لا يكتمل يترك صفحة ورش في تحميل دائم بلا مهلة أو إعادة محاولة",
+      "priority": "P2",
+      "area": "reader",
+      "kind": "reliability",
+      "location": "lib/src/warsh/warsh_page.dart:98–102",
+      "observed": "MockClient في الصفحة الافتراضية 5 يعيد future لا يكتمل. بعد دقيقتين من زمن widget الافتراضي يبقى مؤشر التحميل ولا يظهر retry. المصدر لا يحدد timeout أو سياسة إلغاء للطلب.",
+      "impact": "تعطل الشبكة أو الخادم قد يجعل الصفحة تنتظر دون وسيلة تعافٍ داخل الواجهة.",
+      "cause": "المحمل يفوض الطلب إلى SvgNetworkLoader دون deadline أو حد استجابة يملكه الباكج.",
+      "acceptance": [
+        "مهلة finite قابلة للضبط تعيد حالة خطأ مفهومة وزر محاولة.",
+        "تنظيف الموارد المملوكة وإلغاء/تجاهل العمل القديم عند تغيير الصفحة أو dispose.",
+        "اختبارات طلب لا يكتمل وstream كبير وتغيير الصفحة أثناء التحميل؛ تطبيق سياسة مناسبة على طلبات العلامات أيضًا."
+      ],
+      "group": "svg",
+      "test_names": [
+        "audit: default page 5 still waiting after 2 minutes"
+      ],
+      "related": [
+        9
+      ],
+      "note": "هذا عيب إتاحة وتعافٍ؛ الاختبار لا يدعي قياس دقيقتين من شبكة حقيقية أو تنفيذ هجوم DoS.",
+      "issue": {
+        "number": 61,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/61",
+        "reused": true,
+        "bodySha256": "5dcc7053dbf8cea86599f9eacdbdbae6827dc0a1ad9ac3ba83856841014aeab3"
+      }
+    },
+    {
+      "id": "A06",
+      "title": "تشغيل أدوات الاستيراد بـPython -O يلغي تحقق بصمات مصادر القرآن",
+      "priority": "P2",
+      "area": "quality",
+      "kind": "security-hardening",
+      "location": "tool/import_hafs_assets.py:49–72; tool/import_warsh_assets.py:76–88,116–127,140,159; tool/generate_hafs_source_data.py:40–49,74",
+      "observed": "أرشيف mocked بنص [] وخط مزيف يُرفض بالتشغيل العادي، لكنه يُقبل مع python -O، ويكتب manifest يدعي 6236 آية والبصمة المثبتة للأرشيف الأصلي. الإثبات لا يستخدم الشبكة ولا يغير الأصول الحقيقية.",
+      "impact": "بيئة CI أو مطور فعّل PYTHONOPTIMIZE يمكنها توليد موارد غير متحققة مع رسالة نجاح وبيانات provenance مضللة.",
+      "cause": "تحققات سلامة الإنتاج تعتمد على assert؛ Python يحذفها في -O/-OO أو PYTHONOPTIMIZE.",
+      "acceptance": [
+        "استبدال بوابات سلامة المصدر بتحقق صريح يرفع خطأ في كل أوضاع Python.",
+        "رفض checksum/coverage/marker غير صحيح قبل أي تعديل في ملفات الإخراج.",
+        "اختبارات normal و-O و-OO مع ملفات مصطنعة، والحفاظ على الأصول الأصلية."
+      ],
+      "group": "python",
+      "test_names": [],
+      "related": [
+        2,
+        47
+      ],
+      "note": "عيب سلامة أدوات البناء مشروط بوضع تشغيل Python، وليس ثغرة remote مستقلة في تطبيق Flutter.",
+      "issue": {
+        "number": 55,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/55",
+        "reused": true,
+        "bodySha256": "e722fb02cbf208f84f6de01689430d1baf6cfe4025bbc3f6c23cf3a891011b92"
+      }
+    },
+    {
+      "id": "A07",
+      "title": "إعادة بناء آية ورش أثناء الضغط المطول تفقد أحداث الضغط أو الإفلات",
+      "priority": "P2",
+      "area": "reader",
+      "kind": "bug",
+      "location": "lib/src/warsh/warsh_verse_text.dart:73–76,155–178",
+      "observed": "onLongPressDown الذي ينفذ setState يفقد onLongPress؛ وonLongPress الذي ينفذ setState للتظليل يفقد onLongPressUp. اختباران يعيدان holds=0 أو ups=0 بدل 1.",
+      "impact": "نمط شائع لتحديد الآية أو تظليلها أثناء الضغط يفشل أو يترك حالة التحديد عالقة.",
+      "cause": "didUpdateWidget يمسح _pressed عند كل rebuild حتى مع المصدر ونطاق الآيات نفسيهما.",
+      "acceptance": [
+        "الاحتفاظ بالضغط النشط عبر تغييرات اللون والcallbacks وإعادة بناء الأب.",
+        "مسح الحالة عند انتهاء/إلغاء الإيماءة أو تغيير المصدر/النطاق الحقيقي.",
+        "اختبارات setState من down وhold وحدث cancel وتغيير الآية."
+      ],
+      "group": "render",
+      "test_names": [
+        "Warsh long press release survives parent rebuild from its callback",
+        "Warsh onLongPressDown parent rebuild preserves long press"
+      ],
+      "related": [],
+      "note": "",
+      "issue": {
+        "number": 59,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/59",
+        "reused": true,
+        "bodySha256": "461f49db5f79396a4b36b7d9cf12c46eb15dafdd0aa653efa35a382aa4a6516b"
+      }
+    },
+    {
+      "id": "A08",
+      "title": "رقم الآية المخصص عبر verseNumberBuilder يفقد النقر والضغط المطول",
+      "priority": "P2",
+      "area": "reader",
+      "kind": "bug",
+      "location": "lib/src/qcf_page.dart:404–420",
+      "observed": "verseNumberBuilder: (_,v,__) => TextSpan(text:'[$v]') يجعل النقر أو الضغط على الرقم يعيد events=[] بدل [1]؛ جسم الآية يبقى متفاعلًا. المسار الافتراضي للرقم يعطيه recognizer، والمخصص لا يفعل.",
+      "impact": "تخصيص تنسيق رقم الآية يغير سلوك التفاعل المتوقع للمستخدم.",
+      "cause": "recognizer الخاص بـTextSpan لا يورّث تلقائيًا إلى descendants، والمخرجات المخصصة تدرج بلا ربط للتفاعل.",
+      "acceptance": [
+        "الحفاظ على عقد تفاعل الآية عند تخصيص رقمها دون الاستيلاء على ملكية recognizer يملكه المستهلك.",
+        "اختبارات TextSpan متداخل وWidgetSpan، والنقر والضغط والمزيج بينهما.",
+        "التحقق من dispose وعدم تنفيذ callback مرتين."
+      ],
+      "group": "render_loop",
+      "test_names": [],
+      "related": [],
+      "note": "",
+      "issue": {
+        "number": 68,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/68",
+        "reused": true,
+        "bodySha256": "a69c8132fbdcc923875f7615ce738f081d9e417d2cf82ea9fcf04a499f7759db"
+      }
+    },
+    {
+      "id": "A09",
+      "title": "صفحة حفص المفردة تتجاهل padding ولون الخلفية من QcfThemeData",
+      "priority": "P2",
+      "area": "reader",
+      "kind": "bug",
+      "location": "lib/src/qcf_page.dart:528–552; lib/src/qcf_theme_data.dart:43–45,71–77",
+      "observed": "QcfPage(pageNumber:3, theme:QcfThemeData(horizontalPadding:40,verticalPadding:50)) يضع النص عند x=0. فرع حفص لا يطبق pageBackgroundColor أيضًا؛ PageviewQuran يخفي مشكلة الخلفية بوضع لونه الخارجي.",
+      "impact": "التضمين المفرد والثيم الداكن قد يعرضان نصًا فاتحًا على خلفية الأب الفاتحة، مع تخطيط لا يحترم الإعداد المعلن.",
+      "cause": "خصائص حدود الصفحة مطبقة في فرع ورش ولا تطبق في فرع حفص.",
+      "acceptance": [
+        "تطبيق خلفية وpadding صفحة حفص وفق العقد الموثق.",
+        "إعادة حساب عرض/ارتفاع المحتوى المتاح للقياس بعد padding دون كسر fitPageHeight أو السطور.",
+        "اختبارات صفحة مفردة وثيم داكن وشاشة ضيقة وPageviewQuran لكلا الروايتين."
+      ],
+      "group": "render",
+      "test_names": [
+        "Hafs QcfPage applies its documented theme padding"
+      ],
+      "related": [],
+      "note": "",
+      "issue": {
+        "number": 69,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/69",
+        "reused": true,
+        "bodySha256": "8666ba2224dceb78e3b0c9399bd056aa91e555149e542be80a3e20d24db78473"
+      }
+    },
+    {
+      "id": "A10",
+      "title": "PageviewQuran يقبل textColor القديم لكنه يتجاهله عند غياب theme",
+      "priority": "P2",
+      "area": "reader",
+      "kind": "bug",
+      "location": "lib/src/quran_pageview.dart:49–51,115,177,229",
+      "observed": "PageviewQuran(textColor:Colors.red) ينشئ QcfPage بثيم أسود عند عدم تمرير theme. الخاصية العامة ما زالت مقبولة وموثقة كقديمة في تعليق DEPRECATED، بينما خصائص قديمة أخرى مثل الخلفية ما زالت مستخدمة.",
+      "impact": "تكامل قديم صالح يمر في البناء لكن يفقد لونه المختار بلا تنبيه.",
+      "cause": "effectiveTheme يستخدم QcfThemeData الافتراضي ولا يدمج قيمة textColor عند غياب theme.",
+      "acceptance": [
+        "احترام القيمة القديمة عندما لا يوجد theme صريح طوال فترة الإبقاء على الخاصية.",
+        "أولوية theme الصريح موثقة ومختبرة في حفص وورش.",
+        "إزالة الخاصية إن أريدت تتم بتغيير توافق ودليل انتقال، لا بتجاهل صامت."
+      ],
+      "group": "render",
+      "test_names": [
+        "PageviewQuran retains its legacy textColor option without a theme"
+      ],
+      "related": [],
+      "note": "",
+      "issue": {
+        "number": 56,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/56",
+        "reused": true,
+        "bodySha256": "75f79df6fc3b64cf3cc11362715391f041d7d69eb9e6bf642c3b761c7c2db580"
+      }
+    },
+    {
+      "id": "A11",
+      "title": "البحث يواصل فحص 6236 آية بعد بلوغ سقف النتائج الخمسين",
+      "priority": "P2",
+      "area": "study",
+      "kind": "performance",
+      "location": "lib/src/data/fastaqim_quran.dart:274–305",
+      "observed": "الدالة تقيد النتائج وoccurences بـ50، لكنها تواصل كلا المسحين بعد الوصول للسقف. في AOT على CPU الحاسوب: الله 5331.56µs/call حاليًا مقابل 126.535µs مع عبارتي break فقط، مع checksum متطابق لكل المراجع.",
+      "impact": "هدر CPU في عمليات البحث المتكررة على مسار الواجهة دون تغيير في الناتج المعروض.",
+      "cause": "شرط الحد يمنع الإضافة ولا ينهي المسح؛ لا حاجة لفحص البقية ما دامت الدالة لا تحسب إجماليًا مستقلًا.",
+      "acceptance": [
+        "إنهاء المسح عند السقف المعلن مع حفظ ترتيب ومحتوى وحقول النتيجة الحالية.",
+        "اختبار equivalence لاستعلام يتجاوز50 وآخر أقل ومفقود وفارغ، وقياس/اختبار لعدد عمليات الفحص.",
+        "توثيق الفرق بين cap وإجمالي النتائج؛ الفهرسة وAPI البحث الشامل يمكن أن تبقيا في خارطة الطريق."
+      ],
+      "group": "benchmark",
+      "test_names": [],
+      "related": [
+        8,
+        21
+      ],
+      "note": "قياس Windows x64، AMD Ryzen 7 6800H، Dart3.11.5 AOT،20 warm-up و200 نداء لكل variant. snapshot مطابق لبنية الدالة الأصلية ببصمة SHA-256؛ التعديل عبارتا break فقط والنتائج مستهلكة في checksum. لا يعني تحسن42x في FPS أو زمن التطبيق، والـno-match لم يتحسن.",
+      "issue": {
+        "number": 70,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/70",
+        "reused": true,
+        "bodySha256": "e086151466a8db9a399b798116c6e7412c7380d9cdf2692aaaac044da17e9d1c"
+      }
+    },
+    {
+      "id": "A12",
+      "title": "GlobalKey داخل QcfVerses.build يستبدل RenderParagraph عند تغيير اللون فقط",
+      "priority": "P3",
+      "area": "reader",
+      "kind": "performance",
+      "location": "lib/src/qcf_verses.dart:110–112",
+      "observed": "عرض286 آية ثم تغيير verseTextColor فقط يؤدي إلى RenderParagraph جديد؛ اختبار الهوية يؤكد اختلاف الكائنين. المفتاح ينشأ حتى عند غياب onTap.",
+      "impact": "إنشاء وتخطيط وsemantics إضافية غير لازمة للنطاقات الطويلة عند rebuild الأب.",
+      "cause": "GlobalKey جديد في كل build يمنع إعادة استخدام subtree الموجودة.",
+      "acceptance": [
+        "الاحتفاظ بمفتاح تملكه State عند الحاجة، أو تصميم لا يتطلب مفتاحًا متجددًا.",
+        "إعادة استعمال RenderParagraph عبر تحديث اللون فقط مع بقاء hit testing صحيحًا.",
+        "قياس profile على جهاز قبل ادعاء ربح زمني؛ لا تغيير عقد اختيار الآية."
+      ],
+      "group": "render",
+      "test_names": [
+        "control: unchanged QcfVerses rebuild replaces its RenderParagraph"
+      ],
+      "related": [
+        8
+      ],
+      "note": "الدليل هنا هو هوية render object وإعادة إنشائه، وليس إثبات تجاوز frame budget على هاتف.",
+      "issue": {
+        "number": 58,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/58",
+        "reused": true,
+        "bodySha256": "bdec34e07fc240919806c14bfa97adf31059ba5b72da7570228b47fd1ce27cb8"
+      }
+    },
+    {
+      "id": "A13",
+      "title": "اتجاه sp وh غير متسق بين نص حفص وصفحاته ونص ورش",
+      "priority": "P3",
+      "area": "reader",
+      "kind": "quality",
+      "location": "lib/src/qcf_verse.dart:116,159,201,211; lib/src/qcf_verses.dart:104,196; lib/src/qcf_page.dart:332",
+      "observed": "رفع sp من1 إلى2 يصغر خط QcfVerse حفص من35 إلى17.5، بينما مسارات صفحة حفص ونص ورش تضرب بالمقياس. الارتفاع يقسم على h في النص المتدفق ويضرب به في الصفحات، ونص ورش لا يطبق h نفسه.",
+      "impact": "إعداد responsive واحد يعكس اتجاهه عند تبديل widget أو الرواية، بما يصعب دمج المكتبة بثبات.",
+      "cause": "لا توجد دلالة scale موحدة عبر المسارات الحالية؛ الاختبار يثبت الانعكاس في QcfVerse، والمقارنة الأخرى من المصدر.",
+      "acceptance": [
+        "اختيار وتوثيق convention موحد أو أسماء صريحة للفروق المقصودة.",
+        "اختبارات sp وh أقل وأكبر من1 عبر widgets والروايتين والfont overrides.",
+        "أي تغيير للتوافق القديم يصحبه migration، مع اختبار TextScaler غير خطي."
+      ],
+      "group": "render",
+      "test_names": [
+        "QcfVerse and QcfVerses sp should increase font size in the same direction as QcfPage and Warsh"
+      ],
+      "related": [],
+      "note": "",
+      "issue": {
+        "number": 57,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/57",
+        "reused": true,
+        "bodySha256": "2ca98bcdc8dee6e069b9f8aea0326285ea3b30ecf51adc7e4bf526fa48ebd223"
+      }
+    },
+    {
+      "id": "A14",
+      "title": "removeDiacritics يبقي السكون العربي U+0652",
+      "priority": "P3",
+      "area": "core",
+      "kind": "bug",
+      "location": "lib/src/data/fastaqim_quran.dart:408–426",
+      "observed": "removeDiacritics('بَتْرّ') يعيد 'بتْر' بدل 'بتر': تزال الفتحة والشدة ويبقى السكون.",
+      "impact": "المقارنة والبحث عبر helper إزالة التشكيل يبقيان حساسين لعلامة عربية أساسية.",
+      "cause": "قائمة العلامات التي تزال لا تشمل U+0652، ولا يوثق العقد هذا الاستثناء.",
+      "acceptance": [
+        "تحديد مجموعة التشكيل المدعومة وإزالة السكون مع الحركات والتنوين والشدة المناسبة.",
+        "اختبارات علامات منفردة ومركبة وعينات قرآنية.",
+        "حفظ المصدر الأصلي؛ أي سياسة محدودة مقصودة توثق وتسمى بدقة."
+      ],
+      "group": "data",
+      "test_names": [
+        "removeDiacritics removes sukun alongside fatha and shadda"
+      ],
+      "related": [],
+      "note": "",
+      "issue": {
+        "number": 71,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/71",
+        "reused": true,
+        "bodySha256": "c0397808a7d5d9373540be71860454b1455ed155cfd56d527911154ef72897da"
+      }
+    },
+    {
+      "id": "A15",
+      "title": "بيانات مكان النزول تحتوي Manidah وmakkah وإجماليات غير متسقة",
+      "priority": "P3",
+      "area": "core",
+      "kind": "quality",
+      "location": "lib/src/data/suwar.dart:762,931; lib/src/data/fastaqim_quran.dart:38,41,123",
+      "observed": "getPlaceOfRevelation(59) يعيد 'Manidah' و(72) يعيد 'makkah'، مع Makkah/Madinah لبقية الجدول. بعد تصحيح كتابة الأكواد فقط ينتج الجدول86/28، بينما الثابتان89/25.",
+      "impact": "مرشحات مكان النزول تفقد سورًا بسبب الكتابة والحالة؛ الأعداد المعروضة تختلف بحسب واجهة API المستخدمة.",
+      "cause": "نقل البيانات النصية كما هي مع ثوابت مستقلة دون تحقق اتساق أو سياسة تصنيف مسماة.",
+      "acceptance": [
+        "توحيد أكواد المكان والكتابة والحالة الموثقة.",
+        "اختيار مصدر/سياسة تصنيف معلنة والتحقق من الإجماليات مع الجدول نفسه.",
+        "عدم حسم خلاف المكي والمدني بتغيير أرقام بلا مصدر؛ المشكلة المثبتة هي اتساق API."
+      ],
+      "group": "data",
+      "test_names": [
+        "all revelation locations have a stable documented value",
+        "revelation totals agree with the metadata used by lookup helpers"
+      ],
+      "related": [
+        4
+      ],
+      "note": "لا يثبت اختلاف الثوابت أي تصنيف شرعي ينبغي اعتماده؛ العيب القطعي هو spelling/case واختلاف مخرجات API الداخلية.",
+      "issue": {
+        "number": 54,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/54",
+        "reused": true,
+        "bodySha256": "468cb25a440c8a3846f7417cf702005d79cb09e99b624f2d993e5fc1f0a98fe4"
+      }
+    },
+    {
+      "id": "A16",
+      "title": "getVerseEndSymbol يمزج الأرقام العربية والفارسية خلاف محول الأرقام",
+      "priority": "P3",
+      "area": "core",
+      "kind": "quality",
+      "location": "lib/src/data/fastaqim_quran.dart:161–171; lib/src/helpers/convert_to_arabic_number.dart:6",
+      "observed": "getVerseEndSymbol(1) يستعمل U+06F1 (۱)، بينما convertToArabicNumber('1') يستعمل U+0661 (١). الخريطة تمزج عائلتين بحسب الخانة.",
+      "impact": "اختلاف أشكال ورموز أرقام الآيات في العرض والنسخ والمقارنة داخل API واحد.",
+      "cause": "خريطة منفصلة غير متسقة لعلامة نهاية الآية.",
+      "acceptance": [
+        "اختيار عائلة أرقام موثقة ومتسقة مع helper الحالي، أو توفير اختيار locale صريح.",
+        "اختبار1–9 وأرقام متعددة الخانات والخيار الغربي.",
+        "عدم تغيير علامات نهاية الآيات الأصلية داخل مصادر القرآن أو ملفات الخطوط."
+      ],
+      "group": "data",
+      "test_names": [
+        "Arabic end symbols use the same digit code points as numeral converter"
+      ],
+      "related": [],
+      "note": "",
+      "issue": {
+        "number": 72,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/72",
+        "reused": true,
+        "bodySha256": "adfa15e00f66db24d9de8c7030376394e550786a6d45b459789880e4b86bb464"
+      }
+    },
+    {
+      "id": "A17",
+      "title": "هندسة ورش مخصصة غير صالحة تقبل ثم ترمي عند اللمس",
+      "priority": "P3",
+      "area": "core",
+      "kind": "quality",
+      "location": "lib/src/warsh/warsh_mushaf.dart:75–99",
+      "observed": "fromData يقبل polygon يحوي NaN؛ عند أول page.ayahAt يرمي FormatException من التحويل المؤجل.",
+      "impact": "خطأ بيانات custom يظهر أثناء التفاعل بدل اكتشافه عند استيراد الطبعة.",
+      "cause": "حد الإنشاء لا يتحقق من القيم الهندسية قبل تخزينها للتحويل المؤجل.",
+      "acceptance": [
+        "رفض القيم غير المنتهية والـpolygon غير الصالح عند fromData برسالة واضحة.",
+        "اختبار هندسة خاطئة وصحيحة مع الحفاظ على lazy work المقبول."
+      ],
+      "group": "external",
+      "test_names": [],
+      "related": [],
+      "note": "ثبت باختبار mock مستقل. لا يصيب الهندسة الافتراضية المفحوصة ولا يثبت ثغرة أمنية.",
+      "issue": {
+        "number": 62,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/62",
+        "reused": true,
+        "bodySha256": "21ef1c0a4b858c13cb6c0b4cd6dae9e65a7d5793167a124d33aaa4fc1d4ec9c3"
+      }
+    },
+    {
+      "id": "A18",
+      "title": "سورة غير متاحة في طبعة ورش جزئية ترمي RangeError أثناء build",
+      "priority": "P3",
+      "area": "reader",
+      "kind": "bug",
+      "location": "lib/src/warsh/warsh_verse_text.dart:100–106",
+      "observed": "طبعة جزئية مقبولة تحتوي1:1 فقط، ثم QcfVerses لسورة2:1 يرمي RangeError أثناء build بدل fallback المرجع غير المتاح.",
+      "impact": "التطبيق المستعمل لحزم جزئية لا يحصل على حالة عرض آمنة للمرجع غير الموجود.",
+      "cause": "استدعاء getVerseCount داخل شرط fallback نفسه يسبق معالجة السورة غير الموجودة.",
+      "acceptance": [
+        "فحص وجود السورة في الطبعة قبل طلب عدد آياتها.",
+        "عرض fallback موثق دون exception للسورة/الآية غير المتاحة في طبعة جزئية."
+      ],
+      "group": "external",
+      "test_names": [],
+      "related": [],
+      "note": "أعيد تشغيل المثال مستقلًا ونجح probe إثبات الخطأ. النطاق طبعات custom الجزئية؛ ليس خللًا بالمصحف الافتراضي.",
+      "issue": {
+        "number": 63,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/63",
+        "reused": true,
+        "bodySha256": "572544df782d10cb63c638c2eee649f8055a4d9b30b4554c3dcae206e1534285"
+      }
+    },
+    {
+      "id": "A19",
+      "title": "أول إخفاء آية يعيد طلب SVG الكامل لاستخراج العلامات",
+      "priority": "P3",
+      "area": "reader",
+      "kind": "performance",
+      "location": "lib/src/warsh/warsh_page.dart; lib/src/warsh/warsh_marker_svg.dart",
+      "observed": "قياس http.Client مع body mocked بحجم148بايت: عرض الصفحة1طلب/148بايت؛ أول إخفاء2/296؛ التبديل داخل الصفحة يبقى2؛ dispose/remount مخفيًا3/444 لنفسURI.",
+      "impact": "المساران يعيدان قراءة المصدر الكامل بدل مشاركة البايتات الموثقة بين الرسم والعلامات، خصوصًا عند إعادة تركيب الصفحة.",
+      "cause": "كاش الصورة المجمعة لا يتيح بايتات المصدر لمسار استخراج العلامات المنفصل.",
+      "acceptance": [
+        "مشاركة بايتات SVG الموثقة أو طبقة علامات مسبقة دون تكرار قراءة الملف الكامل.",
+        "تحديد ملكية الكاش والإلغاء ومنع طلب العلامات عندما لا توجد آيات مخفية.",
+        "اختبارات cold/warm/remount وقياس أجهزة قبل تعميم أثر الأداء."
+      ],
+      "group": "external",
+      "test_names": [],
+      "related": [
+        8,
+        9
+      ],
+      "note": "هذا عدد طلبات/بايتات body داخل mock، وليس حجم wire بعد gzip أو browser cache ولا زمن/FPS. الإخفاء الفعلي true؛ لا يعيد تسجيل عيب predicate=false المصلح سابقًا.",
+      "issue": {
+        "number": 64,
+        "url": "https://github.com/Esmail514/fastaqim_quran/issues/64",
+        "reused": true,
+        "bodySha256": "a57297a2f4c1c47df2c33d84f8485ec131c844d6246252fb3bfa3819315fe6cd"
+      }
+    }
+  ],
+  "sourceSha256": {
+    "lib/fastaqim_quran.dart": "4687c4d8f758e454836b37add16f212766f95eb2a77aac90a7b0e4b1256d3bd0",
+    "lib/src/header_widget.dart": "9cbf27ec0a869af277a89dd8fa00ebe09a8139b342197326666f06a3d16aa600",
+    "lib/src/qcf_page.dart": "cc239ca987c96e6269399c7a3ce68a25b915299015cd93e4e2c288bd5070be4c",
+    "lib/src/qcf_theme_data.dart": "169c11930fcda857cd4a976c282bfb221655fe2b52b9dbd6d3df58e91f054570",
+    "lib/src/qcf_verse.dart": "00e3464c6bf73f941d96c80051e0de4c3141837473316f06feef5824a9b492c5",
+    "lib/src/qcf_verses.dart": "19bc873e1f1b54099171a971f3ec8401530b893cca75b868939202f7a2d3afea",
+    "lib/src/quran_pageview.dart": "baa1dba6497212e3582c45e888d50d2bd6c68a526f87b8a14843b6b540320c50",
+    "lib/src/riwayah.dart": "1b362dfdb30ed9ad4e6660080b69fac76ec46f4eab413c343a4758fd8ce65f71",
+    "lib/src/audio/every_ayah.dart": "e562c1819788f6d68b4c752265b32654fe0956bdb838c624f402658a57ac187e",
+    "lib/src/audio/mp3_quran_api.dart": "8cf702ed3726d233b924dad17b8eb8f8354f1237fec03c83f609dcc16dd0f278",
+    "lib/src/audio/quran_audio.dart": "51ed5c3a6006a15ee51cfadf898c53aacf58a99d9f8a4353e196967bd9d3d081",
+    "lib/src/data/fastaqim_quran.dart": "c4c92f9de5a8ff269a52df404dc5455d5cfc2d58a843c8b7c2947ae25d869163",
+    "lib/src/data/hafs_source_data.dart": "1d57021577a3901a0503077c9c27c98b0be2172566dc675be560463dae8debfd",
+    "lib/src/data/hafs_text.dart": "33548e77c6be05d7c62c8690d36199030a2fc686ede28005c623cb89fedd392c",
+    "lib/src/data/juzs.dart": "380c3e22e747fe52e44e141438e44234fe4b5451d9e4b41660c4fb58baf3d784",
+    "lib/src/data/page_data.dart": "ffe0072a4b74e17f70c8a32c1fd89fa2764f2fb2c50d0f342a288d881ce0e0f4",
+    "lib/src/data/page_font_size.dart": "019a87eaaf38defd95c5890df30954c7f4bddce551c2fe9950982214bc2fa363",
+    "lib/src/data/quarters.dart": "602336c976ca2e75de6c743eb6c60b63a246153a6446af2691adcff0f8d8955b",
+    "lib/src/data/quran_text.dart": "24352fa85a98d075c6634bcd5c9860df2b65810e013b48db1afb8d3818bcbd91",
+    "lib/src/data/suwar.dart": "d29a295fbcb1b601c05df795aad8bb0ed819e735c07114e1e372c575725cdd8c",
+    "lib/src/helpers/convert_to_arabic_number.dart": "0918e05a7ced661a345901006dc3201bdcd8e06233af99a959b3f572f0a22700",
+    "lib/src/helpers/surah_font_helper.dart": "d3dfd69247771007569399af15df5dade9812bf76c5d8efc8770b77dde27bead",
+    "lib/src/warsh/warsh_marker_svg.dart": "fdf2a7a7db0564b2ef24c892ed6b2210e6151ae7b68f0e46511c747d526762cd",
+    "lib/src/warsh/warsh_mushaf.dart": "54ee10059ead4fe21a8b8926a545f592c001efc24f24eaac2385ee201e353e94",
+    "lib/src/warsh/warsh_page.dart": "8ad8ef5a43ed4004cdf17cc5610c187d8bed11ff41f81c8e1920c1586c333efd",
+    "lib/src/warsh/warsh_verse_text.dart": "4168ffa292033b09bb24f53308dc59dd0250401f4bb60839a76e8091b264b6fd",
+    "tool/build_docs.py": "dcdf893a1c8e61908148bca5fd60ceb792ee890a42897a4b2ec8f431217046d4",
+    "tool/generate_hafs_source_data.py": "38ca16433386db9f1850b09ab7f01428b960a73f670b15ce68e86b030263dbeb",
+    "tool/import_hafs_assets.py": "e5676282294726c2db390d228156d9d1b0f664a6478ce87ca95a5d85edab30ec",
+    "tool/import_warsh_assets.py": "c7663bb879513bced6d2fc711718ccdc3efa7bf5ea3cca99cfbedca5e8180393"
+  }
+}

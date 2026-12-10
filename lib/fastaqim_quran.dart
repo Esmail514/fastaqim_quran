@@ -17,4 +17,5 @@ export 'src/qcf_page.dart';
 export 'src/qcf_verse.dart';
 export 'src/qcf_verses.dart';
 export 'src/quran_pageview.dart';
+export 'src/quran_reading_zoom.dart' show QuranReadingZoom;
 export 'src/header_widget.dart';
